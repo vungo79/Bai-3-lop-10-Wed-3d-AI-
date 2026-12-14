@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Bài 3 (Lớp 10): Ứng dụng AI trong thực tiễn Việt Nam và học tập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora palette & tokens */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Vietnamese-complete font stack aligned with Aurora character */
+      --font-headline: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+      --font-label: 'JetBrains Mono', 'Plus Jakarta Sans', monospace;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --panel-gradient-elevated: linear-gradient(180deg, #1a282e 0%, #131e22 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.05em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --bright-footer-glow: 0 0 18px color-mix(in srgb, var(--primary) 35%, transparent);
+
+      /* 2. Shared semantic, focus, type scale, spacing, motion */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.4rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.12;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.18;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.28;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .muted { color: var(--on-surface-variant); }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Navigation strip */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Hero section */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-md);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: fit-content;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--cyan-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .hero-lede {
+      font-size: clamp(1.05rem, 1rem + 0.35vw, 1.22rem);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Aurora Panel */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Key metric strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* YCCĐ Strip */
+    .yccd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .yccd-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .code-badge.sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .code-badge.amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .code-badge.coral {
+      background: var(--error-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Section Header */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    /* Section 1: 3D Teaching Progression Workspace */
+    .stage-3d-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .viewport-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .viewport-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 460px;
+      height: 480px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    #scene-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #scene-3d-canvas:active { cursor: grabbing; }
+    .canvas-hud {
+      position: absolute;
+      left: var(--space-md);
+      right: var(--space-md);
+      bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+    .hud-pill {
+      pointer-events: auto;
+      background: color-mix(in srgb, var(--surface-container-low) 90%, transparent);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .step-selector-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-node-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-node-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .step-node-btn.active {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .step-node-btn .node-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--primary);
+    }
+    .step-node-btn .node-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* CV 5512 Inspector Panel */
+    .inspector-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .cv-phases {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .cv-phase-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cv-phase-item.sage-accent { border-left-color: var(--tertiary); }
+    .cv-phase-item.amber-accent { border-left-color: var(--data-3); }
+    .cv-phase-item.coral-accent { border-left-color: var(--data-4); }
+    .cv-phase-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .cv-phase-item.sage-accent .cv-phase-title { color: var(--tertiary); }
+    .cv-phase-item.amber-accent .cv-phase-title { color: var(--data-3); }
+    .cv-phase-item.coral-accent .cv-phase-title { color: var(--data-4); }
+
+    .safety-box {
+      background: var(--amber-tint);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .safety-box-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--warning);
+    }
+
+    /* Timeline Distribution Bar */
+    .time-bar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .time-bar-track {
+      display: grid;
+      grid-template-columns: 7fr 20fr 20fr 15fr 18fr 10fr;
+      gap: 3px;
+      width: 100%;
+      height: 16px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--background);
+      padding: 2px;
+      border: var(--hairline);
+    }
+    .time-seg {
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      border-radius: 3px;
+      opacity: 0.78;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .time-seg:hover, .time-seg.active { opacity: 1; }
+    .time-seg.s1 { background: var(--data-3); }
+    .time-seg.s2 { background: var(--data-1); }
+    .time-seg.s3 { background: var(--data-1); }
+    .time-seg.s4 { background: var(--data-2); }
+    .time-seg.s5 { background: var(--data-2); }
+    .time-seg.s6 { background: var(--data-4); }
+
+    /* Section 2: Core Knowledge & Vietnam AI Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .vn-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .vn-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .vn-meta-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.92rem;
+    }
+    .vn-source-note {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    /* Interactive 6-criteria Evaluator */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .criteria-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .criteria-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .criteria-toggle:hover { background: var(--surface-container-high); }
+    .criteria-state {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .criteria-state.yes {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+    }
+    .criteria-state.no {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* 5 AI Functions & Learning Scenarios */
+    .func-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .func-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .learning-ways {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .way-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .way-card.bad {
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .way-card.good {
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+
+    .scenario-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .scenario-table th, .scenario-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      text-align: left;
+      vertical-align: top;
+    }
+    .scenario-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--background);
+    }
+
+    /* Principles Grid */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .principle-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section 3: 20-Question Interactive Quiz */
+    .quiz-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-card.graded-correct {
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .q-card.graded-wrong {
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-stem {
+      font-weight: 600;
+      font-size: 1.03rem;
+      color: var(--on-surface);
+      max-width: 75ch;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .options-grid.tf-grid {
+      grid-template-columns: repeat(2, minmax(0, 220px));
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .opt-btn.selected {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--sage-tint);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+      color: var(--on-surface);
+    }
+    .opt-btn.wrong-reveal {
+      background: var(--error-tint);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--on-surface);
+    }
+    .opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .q-explain {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.93rem;
+      color: var(--on-surface);
+      display: none;
+    }
+    .q-explain.visible { display: block; }
+    .q-explain.wrong-border { border-left-color: var(--error); }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-xl);
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-top: var(--hairline-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .footer-meta {
+      color: var(--on-surface-variant);
+      font-size: 0.86rem;
+      max-width: 60ch;
+    }
+    .footer-school-credit {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      box-shadow: var(--bright-footer-glow);
+      letter-spacing: 0.01em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .hero, .stage-3d-layout, .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .yccd-grid, .learning-ways {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .metrics-grid, .options-grid, .step-selector-bar {
+        grid-template-columns: 1fr;
+      }
+      .options-grid.tf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .canvas-wrap { min-height: 360px; height: 370px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Navigation -->
+    <header class="top-nav">
+      <div>
+        <span class="mono-label">GIÁO DỤC AI · LỚP 10 · CHỦ ĐỀ C2</span>
+      </div>
+      <nav class="nav-links" aria-label="Điều hướng nội dung bài học">
+        <a class="nav-link" href="#tien-trinh-3d">
+          <i data-lucide="box" aria-hidden="true" width="16" height="16"></i>
+          <span>Tiến trình 3D (CV 5512)</span>
+        </a>
+        <a class="nav-link" href="#kien-thuc-cot-loi">
+          <i data-lucide="layers" aria-hidden="true" width="16" height="16"></i>
+          <span>Kiến thức cốt lõi</span>
+        </a>
+        <a class="nav-link" href="#trac-nghiem-20">
+          <i data-lucide="check-square" aria-hidden="true" width="16" height="16"></i>
+          <span>20 Câu trắc nghiệm</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero & YCCĐ Overview -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span>BÀI 3 · 02 TIẾT (90 PHÚT) · KHBD THEO CÔNG VĂN 5512</span>
+        </div>
+        <h1 id="page-title">Ứng dụng AI trong thực tiễn Việt Nam và học tập</h1>
+        <p class="hero-lede">
+          Khám phá không gian 3D tiến trình dạy học 2 tiết theo chuẩn 4 bước Công văn 5512, hệ thống hóa các bài toán AI thực tiễn tại Việt Nam và rèn luyện kịch bản sử dụng AI hỗ trợ học tập an toàn, chủ động qua bộ 20 câu hỏi tự chấm điểm.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tien-trinh-3d">
+            <i data-lucide="compass" aria-hidden="true" width="18" height="18"></i>
+            <span>Khám phá mô hình 3D</span>
+          </a>
+          <a class="btn" href="#trac-nghiem-20">
+            <i data-lucide="award" aria-hidden="true" width="18" height="18"></i>
+            <span>Làm bài kiểm tra 20 câu</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="metrics-grid" aria-label="Thông số kế hoạch bài dạy">
+        <div class="metric-tile">
+          <span class="mono-label">THỜI LƯỢNG DẠY HỌC</span>
+          <span class="metric-value">90 phút</span>
+          <span class="metric-delta">2 tiết (Tiết 4 &amp; Tiết 5)</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">TIẾN TRÌNH CV 5512</span>
+          <span class="metric-value">4 bước · 6 HĐ</span>
+          <span class="metric-delta">Từ Mở đầu đến Vận dụng</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">MINH CHỨNG HỌC TẬP</span>
+          <span class="metric-value">3 Phiếu chính</span>
+          <span class="metric-delta">Phiếu 10.3.1, 10.3.2, 10.3.3</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">ĐÁNH GIÁ TƯƠNG TÁC</span>
+          <span class="metric-value">20 câu hỏi</span>
+          <span class="metric-delta">15 TNKQ 4 chọn + 5 Đúng/Sai</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- YCCĐ Cards -->
+    <section aria-label="Yêu cầu cần đạt theo Quyết định 2422">
+      <div class="yccd-grid">
+        <article class="yccd-card">
+          <span class="code-badge amber">YCCĐ 10.C2.1</span>
+          <h3>Vấn đề thực tế tại Việt Nam</h3>
+          <p class="muted">
+            Xác định các vấn đề thực tế có thể ứng dụng AI, ưu tiên bối cảnh Việt Nam (nông nghiệp, môi trường, y tế, cộng đồng dân tộc thiểu số) và phân biệt rõ trường hợp không nên dùng AI.
+          </p>
+          <span class="mono-label">Hình thành ở: HĐ 1, 2.1, 4 · Phiếu 10.3.1</span>
+        </article>
+        <article class="yccd-card">
+          <span class="code-badge">YCCĐ 10.C2.2</span>
+          <h3>Bản đồ 5 chức năng AI</h3>
+          <p class="muted">
+            Phân loại và liệt kê tên ứng dụng AI theo 5 nhóm tính năng: Nhận dạng, Dự đoán, Gợi ý, Tạo nội dung, Xử lí ngôn ngữ; tìm và kiểm chứng ứng dụng thực tế qua nguồn chính thống.
+          </p>
+          <span class="mono-label">Hình thành ở: HĐ 2.2, 4 · Phiếu 10.3.2</span>
+        </article>
+        <article class="yccd-card">
+          <span class="code-badge sage">YCCĐ 10.C2.3</span>
+          <h3>AI hỗ trợ học tập chủ động</h3>
+          <p class="muted">
+            Đánh giá các cách dùng AI trong học tập theo tiêu chí người học vẫn tự tư duy; xây dựng kịch bản 6 mục gồm câu lệnh mẫu, phần tự làm, cách kiểm chứng và dòng khai báo.
+          </p>
+          <span class="mono-label">Hình thành ở: HĐ 2.3, 3 · Phiếu 10.3.3 (A &amp; B)</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 3D Interactive Teaching Progression (CV 5512) -->
+    <section id="tien-trinh-3d" class="section-block" aria-labelledby="heading-3d">
+      <div class="section-head">
+        <span class="mono-label">PHẦN 1 · MÔ HÌNH KHÔNG GIAN 3D TƯƠNG TÁC</span>
+        <h2 id="heading-3d">Tiến trình dạy học 2 tiết (90 phút) theo chuẩn 4 bước Công văn 5512</h2>
+        <p class="section-sub">
+          Xoay, thu phóng hoặc chạm trực tiếp vào các khối nút 3D (hoặc dải 6 hoạt động bên dưới) để theo dõi dòng chảy sư phạm từ Tiết 1 sang Tiết 2, kèm 4 khâu tổ chức thực hiện và điểm kiểm soát an toàn dữ liệu của từng hoạt động.
+        </p>
+      </div>
+
+      <!-- 90-minute proportional strip -->
+      <div class="panel time-bar-panel">
+        <div class="viewport-toolbar">
+          <span class="mono-label">PHÂN BỔ THỜI LƯỢNG 90 PHÚT: TIẾT 1 (45 PHÚT) | TIẾT 2 (45 PHÚT)</span>
+          <span class="mono-label" id="reviewed-counter">Đã rà soát: 0/6 hoạt động</span>
+        </div>
+        <div class="time-bar-track" role="group" aria-label="Thanh tỷ lệ thời gian 6 hoạt động">
+          <button type="button" class="time-seg s1 active" data-step="0" onclick="selectStep(0)" title="Bước 1 - Mở đầu: 7 phút"></button>
+          <button type="button" class="time-seg s2" data-step="1" onclick="selectStep(1)" title="Bước 2.1 - Vấn đề thực tiễn VN: 20 phút"></button>
+          <button type="button" class="time-seg s3" data-step="2" onclick="selectStep(2)" title="Bước 2.2 - Bản đồ 5 chức năng AI: 20 phút"></button>
+          <button type="button" class="time-seg s4" data-step="3" onclick="selectStep(3)" title="Bước 2.3 - AI hỗ trợ học tập: 15 phút"></button>
+          <button type="button" class="time-seg s5" data-step="4" onclick="selectStep(4)" title="Bước 3 - Luyện tập kịch bản AI: 18 phút"></button>
+          <button type="button" class="time-seg s6" data-step="5" onclick="selectStep(5)" title="Bước 4 - Vận dụng đề xuất thực tế: 10 phút"></button>
+        </div>
+      </div>
+
+      <div class="stage-3d-layout">
+        <!-- Left: 3D Interactive Stage + Step Selector -->
+        <div class="viewport-card">
+          <div class="viewport-toolbar">
+            <span class="mono-label" id="camera-status">Kéo để xoay 360° · Cuộn để thu phóng · Nhấp khối 3D</span>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm" onclick="zoomCamera(-1.4)" aria-label="Phóng to mô hình 3D">
+                <i data-lucide="zoom-in" aria-hidden="true" width="16" height="16"></i>
+                <span>Phóng to</span>
+              </button>
+              <button type="button" class="btn btn-sm" onclick="zoomCamera(1.4)" aria-label="Thu nhỏ mô hình 3D">
+                <i data-lucide="zoom-out" aria-hidden="true" width="16" height="16"></i>
+                <span>Thu nhỏ</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="auto-rotate-btn" onclick="toggleAutoRotate()">
+                <i data-lucide="refresh-cw" aria-hidden="true" width="16" height="16"></i>
+                <span>Tự xoay: Bật</span>
+              </button>
+              <button type="button" class="btn btn-sm" onclick="resetCameraView()">
+                <i data-lucide="maximize-2" aria-hidden="true" width="16" height="16"></i>
+                <span>Góc chuẩn</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="scene-3d-canvas" aria-label="Sơ đồ 3D tương tác tiến trình dạy học Bài 3"></canvas>
+            <div class="canvas-hud">
+              <span class="hud-pill" id="hud-active-label">Đang chọn: Bước 1 · Mở đầu (7 phút)</span>
+              <span class="hud-pill" id="hud-tiet-label">Tiết 1 · Phút 0–7</span>
+            </div>
+          </div>
+
+          <div class="step-selector-bar" role="tablist" aria-label="Chọn hoạt động trong tiến trình 5512">
+            <button type="button" class="step-node-btn active" id="step-btn-0" onclick="selectStep(0)">
+              <span class="node-meta">BƯỚC 1 · HĐ 1 (7')</span>
+              <span class="node-title">Mở đầu: Câu chuyện bốn phương</span>
+            </button>
+            <button type="button" class="step-node-btn" id="step-btn-1" onclick="selectStep(1)">
+              <span class="node-meta">BƯỚC 2 · HĐ 2.1 (20')</span>
+              <span class="node-title">Hình thành KT: Vấn đề nên dùng AI</span>
+            </button>
+            <button type="button" class="step-node-btn" id="step-btn-2" onclick="selectStep(2)">
+              <span class="node-meta">BƯỚC 2 · HĐ 2.2 (20')</span>
+              <span class="node-title">Hình thành KT: Bản đồ 5 chức năng</span>
+            </button>
+            <button type="button" class="step-node-btn" id="step-btn-3" onclick="selectStep(3)">
+              <span class="node-meta">BƯỚC 2 · HĐ 2.3 (15')</span>
+              <span class="node-title">Hình thành KT: AI hỗ trợ học tập</span>
+            </button>
+            <button type="button" class="step-node-btn" id="step-btn-4" onclick="selectStep(4)">
+              <span class="node-meta">BƯỚC 3 · HĐ 3 (18')</span>
+              <span class="node-title">Luyện tập: Kịch bản 6 mục</span>
+            </button>
+            <button type="button" class="step-node-btn" id="step-btn-5" onclick="selectStep(5)">
+              <span class="node-meta">BƯỚC 4 · HĐ 4 (10')</span>
+              <span class="node-title">Vận dụng: Đề xuất thực tiễn VN</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Synchronized CV 5512 Inspector -->
+        <aside class="inspector-card" id="inspector-panel" aria-live="polite">
+          <div class="inspector-top">
+            <div>
+              <span class="code-badge" id="ins-badge">BƯỚC 1 · TIẾT 1 · 7 PHÚT</span>
+              <h3 id="ins-title" style="margin-top: var(--space-xs);">Mở đầu: Câu chuyện bốn phương</h3>
+            </div>
+            <button type="button" class="btn btn-sm" id="ins-review-btn" onclick="toggleReviewedStep()">
+              <i data-lucide="check-circle" aria-hidden="true" width="16" height="16"></i>
+              <span>Đánh dấu đã xem</span>
+            </button>
+          </div>
+
+          <div class="well">
+            <div class="mono-label">MỤC TIÊU &amp; SẢN PHẨM DỰ KIẾN</div>
+            <p id="ins-goal" style="margin-top: var(--space-xs); font-size: 0.95rem;"></p>
+            <div style="margin-top: var(--space-sm); display: flex; flex-wrap: wrap; gap: var(--space-xs);" id="ins-tags"></div>
+          </div>
+
+          <div class="cv-phases" id="ins-phases">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="safety-box">
+            <div class="safety-box-title">
+              <i data-lucide="shield-alert" aria-hidden="true" width="16" height="16"></i>
+              <span>ĐIỂM KIỂM SOÁT AI &amp; AN TOÀN DỮ LIỆU</span>
+            </div>
+            <p id="ins-safety" style="font-size: 0.92rem;"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Core Knowledge Summary -->
+    <section id="kien-thuc-cot-loi" class="section-block" aria-labelledby="heading-knowledge">
+      <div class="section-head">
+        <span class="mono-label">PHẦN 2 · TÓM TẮT KIẾN THỨC CỐT LÕI</span>
+        <h2 id="heading-knowledge">Ứng dụng AI tại Việt Nam, trong học tập và nguyên tắc sử dụng an toàn</h2>
+        <p class="section-sub">
+          Tổng hợp các hồ sơ thực tiễn Việt Nam (có nguồn báo chí/tạp chí chuyên ngành kiểm chứng), ma trận 5 chức năng AI, công cụ thẩm định bài toán nên hay không nên dùng AI, cùng quy tắc bảo vệ người học.
+        </p>
+      </div>
+
+      <!-- 2.1: Vietnam Applications Filterable Grid -->
+      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div class="viewport-toolbar">
+          <div>
+            <h3>1. Các ứng dụng AI tiêu biểu trong thực tiễn Việt Nam</h3>
+            <p class="muted" style="font-size: 0.93rem;">Lọc theo lĩnh vực để đối chiếu dữ liệu đầu vào, chức năng AI, vai trò kiểm soát của con người và nguồn kiểm chứng.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Lọc lĩnh vực ứng dụng AI tại Việt Nam">
+            <button type="button" class="filter-chip active" data-sector="all" onclick="filterVnApps('all')">Tất cả (6)</button>
+            <button type="button" class="filter-chip" data-sector="nong-nghiep" onclick="filterVnApps('nong-nghiep')">Nông nghiệp &amp; Môi trường</button>
+            <button type="button" class="filter-chip" data-sector="y-te" onclick="filterVnApps('y-te')">Y tế</button>
+            <button type="button" class="filter-chip" data-sector="giao-duc" onclick="filterVnApps('giao-duc')">Giáo dục &amp; Cộng đồng</button>
+            <button type="button" class="filter-chip" data-sector="giao-thong" onclick="filterVnApps('giao-thong')">Giao thông</button>
+          </div>
+        </div>
+        <div class="card-grid" id="vn-apps-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 2.2: 5 AI Functions + 6-Criteria Feasibility Simulator -->
+      <div class="split-grid">
+        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <h3>2. Năm nhóm chức năng cốt lõi của hệ thống AI</h3>
+            <p class="muted" style="font-size: 0.92rem;">Gọi tên hệ thống AI theo việc nó thực hiện (theo PL10.3.2); một ứng dụng thực tế có thể kết hợp nhiều chức năng.</p>
+          </div>
+          <div class="func-grid">
+            <div class="func-card">
+              <span class="code-badge">01 · NHẬN DẠNG</span>
+              <p style="font-size: 0.92rem;">Phân biệt đối tượng từ ảnh, âm thanh: nhận diện bệnh cây lúa qua ảnh lá (2Nông), đếm xe ở ngã tư, đọc phim X-quang.</p>
+            </div>
+            <div class="func-card">
+              <span class="code-badge sage">02 · DỰ ĐOÁN</span>
+              <p style="font-size: 0.92rem;">Ước tính xu hướng tương lai từ chuỗi số liệu: dự báo độ mặn cửa sông ĐBSCL 7 ngày tới, dự báo phụ tải điện thành phố.</p>
+            </div>
+            <div class="func-card">
+              <span class="code-badge amber">03 · GỢI Ý</span>
+              <p style="font-size: 0.92rem;">Đề xuất lựa chọn phù hợp ngữ cảnh: gợi ý bài luyện tập theo lỗi sai của học sinh, gợi ý tổ hợp môn hoặc sản phẩm.</p>
+            </div>
+            <div class="func-card">
+              <span class="code-badge">04 · TẠO NỘI DUNG</span>
+              <p style="font-size: 0.92rem;">Sinh văn bản, hình ảnh, dàn ý mới: tạo bản nháp biên bản, ảnh minh họa bài thuyết trình, câu hỏi ôn tập theo yêu cầu.</p>
+            </div>
+            <div class="func-card">
+              <span class="code-badge sage">05 · XỬ LÍ NGÔN NGỮ</span>
+              <p style="font-size: 0.92rem;">Hiểu, đối đáp và dịch ngôn ngữ: chatbot tư vấn tuyển sinh ĐH, dịch song ngữ Việt – H’Mông (có người bản địa kiểm duyệt).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 6-criteria simulator -->
+        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <h3>Thẩm định nhanh: Bài toán nào NÊN dùng AI?</h3>
+            <p class="muted" style="font-size: 0.92rem;">Chọn hồ sơ mẫu (PL10.3.1) hoặc bật/tắt 6 tiêu chí kiểm tra để xem kết luận sư phạm.</p>
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="filter-chip active" id="preset-salinity" onclick="loadEvalPreset('salinity')">Xâm nhập mặn ĐBSCL</button>
+            <button type="button" class="filter-chip" id="preset-hmong" onclick="loadEvalPreset('hmong')">Dịch thuốc Việt – H’Mông</button>
+            <button type="button" class="filter-chip" id="preset-flood" onclick="loadEvalPreset('flood')">Đường ngập thiếu cống</button>
+          </div>
+          <div class="criteria-list" id="eval-criteria-list">
+            <!-- Populated by JS -->
+          </div>
+          <div class="well" id="eval-verdict-box">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3: AI in Learning + 4 Task Scenarios -->
+      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div>
+          <h3>3. Ứng dụng AI hỗ trợ học tập và mô hình “Học sinh tư duy trước – AI phản hồi sau”</h3>
+          <p class="muted" style="font-size: 0.93rem;">
+            Trong HĐ 2.3 (bài toán tìm giá trị lớn nhất của hàm bậc hai <em>y</em> = −(<em>x</em> − 2)² + 5, GTLN bằng 5 tại <em>x</em> = 2), ba cách dùng AI cho ba hệ quả hoàn toàn khác nhau:
+          </p>
+        </div>
+
+        <div class="learning-ways">
+          <div class="way-card bad">
+            <span class="code-badge coral">CÁCH A · KHÔNG NÊN DÙNG</span>
+            <h4>Giao toàn bộ cho AI làm hộ</h4>
+            <p class="muted" style="font-size: 0.92rem;">
+              Chép nguyên lời giải của AI vào vở. Người học không hình thành tư duy, không nhận ra khi AI mắc lỗi và vi phạm tính trung thực học thuật nếu nộp như bài tự làm.
+            </p>
+          </div>
+          <div class="way-card good">
+            <span class="code-badge sage">CÁCH B · NÊN DÙNG</span>
+            <h4>Tự giải từng bước, AI làm gia sư gợi ý</h4>
+            <p class="muted" style="font-size: 0.92rem;">
+              HS tự lập dàn ý/lời giải nháp trước, chỉ nhờ AI gợi ý bước vướng mắc hoặc chỉ ra lỗi sai, sau đó đối chiếu lại bằng công thức SGK và máy tính cầm tay.
+            </p>
+          </div>
+          <div class="way-card good">
+            <span class="code-badge">CÁCH C · NÊN DÙNG MỞ RỘNG</span>
+            <h4>Tạo đề luyện tập phân mức, tự kiểm chứng</h4>
+            <p class="muted" style="font-size: 0.92rem;">
+              Khi đã nắm vững kiến thức nền, yêu cầu AI tạo 5 bài tập mức tăng dần <em>chưa kèm đáp án</em> (tạo dàn ý, luyện nói, tìm ý), tự giải rồi kiểm tra chéo.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Learning Task Scenarios Selector (HĐ 3) -->
+        <div class="well" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="viewport-toolbar">
+            <div>
+              <span class="mono-label">PHIẾU HỌC TẬP 10.3.3 · PHẦN B</span>
+              <h4 style="margin-top: var(--space-xs);">Kịch bản 6 mục dùng AI chủ động cho 4 nhiệm vụ học tập</h4>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Chọn nhiệm vụ học tập mẫu">
+              <button type="button" class="filter-chip active" id="task-btn-0" onclick="selectLearningTask(0)">(a) Hàm số bậc hai</button>
+              <button type="button" class="filter-chip" id="task-btn-1" onclick="selectLearningTask(1)">(b) Nói Tiếng Anh</button>
+              <button type="button" class="filter-chip" id="task-btn-2" onclick="selectLearningTask(2)">(c) Sinh học hại lúa</button>
+              <button type="button" class="filter-chip" id="task-btn-3" onclick="selectLearningTask(3)">(d) Nghị luận đọc sách</button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="scenario-table" id="task-scenario-table">
+              <thead>
+                <tr>
+                  <th style="width: 28%;">Thành phần kịch bản</th>
+                  <th>Nội dung chuẩn bị chủ động của học sinh</th>
+                </tr>
+              </thead>
+              <tbody id="task-scenario-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.4: Core Safety & Responsible Principles -->
+      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div>
+          <h3>4. Năm nguyên tắc sử dụng AI hiệu quả, an toàn trong học tập</h3>
+          <p class="muted" style="font-size: 0.93rem;">Tổng hợp từ Điểm kiểm soát an toàn Bài 3, Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15), Luật Trí tuệ nhân tạo (134/2025/QH15) và Sổ tay RMIT – Bộ GD&amp;ĐT.</p>
+        </div>
+        <div class="principles-grid">
+          <div class="principle-card">
+            <span class="code-badge coral">01 · TỐI THIỂU HÓA DỮ LIỆU</span>
+            <p style="font-size: 0.92rem;">Không nhập họ tên, ảnh chân dung, số điện thoại, điểm số của bản thân hay bạn khác vào chatbot công cộng; thay bằng mã số giả định.</p>
+          </div>
+          <div class="principle-card">
+            <span class="code-badge">02 · CON NGƯỜI LÀM CHỦ</span>
+            <p style="font-size: 0.92rem;">HS tự tư duy, lập dàn ý hoặc giải nháp trước. Sửa ngay câu lệnh nếu nhận thấy AI đang làm thay phần việc rèn luyện của mình.</p>
+          </div>
+          <div class="principle-card">
+            <span class="code-badge sage">03 · LUÔN KIỂM CHỨNG ĐẦU RA</span>
+            <p style="font-size: 0.92rem;">AI tạo sinh tối ưu sự trôi chảy ngôn ngữ nên có thể “ảo giác” thông tin sai. Phải đối chiếu bằng SGK, công thức, máy tính hoặc nguồn báo chí chính thống.</p>
+          </div>
+          <div class="principle-card">
+            <span class="code-badge amber">04 · MINH BẠCH &amp; KHAI BÁO</span>
+            <p style="font-size: 0.92rem;">Mỗi sản phẩm học tập có hỗ trợ AI đều phải kèm dòng khai báo trung thực: tên công cụ, mục đích, phần nhờ AI, phần tự làm và cách kiểm chứng.</p>
+          </div>
+          <div class="principle-card">
+            <span class="code-badge">05 · BIẾT KHI NÀO KHÔNG DÙNG AI</span>
+            <p style="font-size: 0.92rem;">Không ép buộc dùng AI cho mọi vấn đề. Nếu bài toán cần giải pháp hạ tầng/thủ công đơn giản hơn hoặc thiếu dữ liệu tin cậy, ưu tiên giải pháp gốc.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 20 Interactive Quiz Questions -->
+    <section id="trac-nghiem-20" class="section-block" aria-labelledby="heading-quiz">
+      <div class="section-head">
+        <span class="mono-label">PHẦN 3 · KIỂM TRA &amp; TỰ ĐÁNH GIÁ NĂNG LỰC</span>
+        <h2 id="heading-quiz">Bộ 20 câu hỏi trắc nghiệm tương tác (Chấm điểm tự động &amp; Giải thích chi tiết)</h2>
+        <p class="section-sub">
+          Gồm 15 câu trắc nghiệm 4 lựa chọn (A, B, C, D) và 5 câu Đúng/Sai bám sát 3 YCCĐ của Bài 3. Chọn đáp án của bạn, nhấn “Chấm điểm toàn bài” để xem điểm số, phân tích theo từng YCCĐ và lời giải chi tiết cho từng câu.
+        </p>
+      </div>
+
+      <!-- Quiz Scoreboard -->
+      <div class="quiz-summary-bar" aria-live="polite">
+        <div class="metric-tile">
+          <span class="mono-label">TIẾN ĐỘ TRẢ LỜI</span>
+          <span class="metric-value" id="quiz-answered-val">0 / 20</span>
+          <span class="metric-delta" id="quiz-answered-sub">Chưa hoàn thành hết câu hỏi</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">ĐIỂM TỔNG KẾT</span>
+          <span class="metric-value" id="quiz-score-val">— / 10</span>
+          <span class="metric-delta" id="quiz-score-sub">Nhấn Chấm điểm để xem kết quả</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">PHẦN I (15 CÂU A/B/C/D)</span>
+          <span class="metric-value" id="quiz-mcq-val">— / 15</span>
+          <span class="metric-delta">Kiến thức &amp; vận dụng tình huống</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">PHẦN II (5 CÂU ĐÚNG / SAI)</span>
+          <span class="metric-value" id="quiz-tf-val">— / 5</span>
+          <span class="metric-delta">Nhận định đúng về AI an toàn</span>
+        </div>
+      </div>
+
+      <!-- Quiz Action Controls -->
+      <div class="panel quiz-controls">
+        <div class="filter-bar" role="group" aria-label="Lọc câu hỏi trắc nghiệm">
+          <button type="button" class="filter-chip active" id="qfilter-all" onclick="setQuizFilter('all')">Tất cả (20 câu)</button>
+          <button type="button" class="filter-chip" id="qfilter-mcq" onclick="setQuizFilter('mcq')">Phần I: 4 lựa chọn (15)</button>
+          <button type="button" class="filter-chip" id="qfilter-tf" onclick="setQuizFilter('tf')">Phần II: Đúng / Sai (5)</button>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-primary" id="grade-quiz-btn" onclick="gradeQuiz()">
+            <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+            <span>Chấm điểm toàn bài</span>
+          </button>
+          <button type="button" class="btn" id="reset-quiz-btn" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+            <span>Làm lại bài</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-feedback-banner" class="well" style="display: none;" aria-live="polite"></div>
+
+      <!-- Questions Container -->
+      <div class="quiz-list" id="quiz-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-meta">
+        Nguồn tư liệu: Kế hoạch bài dạy &amp; Phụ lục Bài 3 (Lớp 10) – Khung nội dung giáo dục AI theo Quyết định 2422/QĐ-BGDĐT; Sổ tay ứng dụng AI cho đội ngũ nhà giáo (ĐH RMIT &amp; Bộ GD&amp;ĐT).
+      </div>
+      <div class="footer-school-credit">
+        Trường THPT Mộ Đức - Nguyễn Thị Hồng Hoa
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Backtick strings for defensive Vietnamese escaping)
+    // =========================================================================
+    const STEPS_5512 = [
+      {
+        id: 0,
+        badge: `BƯỚC 1 · TIẾT 1 · 7 PHÚT`,
+        shortLabel: `Bước 1 · Mở đầu (7')`,
+        tietLabel: `Tiết 1 · Phút 0–7`,
+        title: `Hoạt động 1. Mở đầu: “Câu chuyện bốn phương”`,
+        goal: `Định hướng YCCĐ 10.C2.1: Khơi gợi nhận thức về vấn đề nào trong thực tiễn Việt Nam phù hợp ứng dụng AI, vấn đề nào không phải giải pháp AI.`,
+        tags: [`YCCĐ 10.C2.1`, `Phiếu dự đoán ban đầu`, `Thời lượng: 7 phút`],
+        phases: [
+          {
+            label: `1. Chuyển giao nhiệm vụ`,
+            accent: `amber-accent`,
+            text: `GV giới thiệu 4 câu chuyện thực tế: (1) Dự báo xâm nhập mặn ở ĐBSCL; (2) Nhận dạng bệnh lá lúa qua ảnh; (3) Dịch hướng dẫn dùng thuốc song ngữ Việt – H’Mông; (4) Đường phố ngập nước vì thiếu cống thoát.`
+          },
+          {
+            label: `2. Thực hiện nhiệm vụ`,
+            accent: ``,
+            text: `HS thảo luận nhanh theo cặp/nhóm, dự đoán câu chuyện nào có thể dùng AI, câu chuyện nào AI không phải giải pháp chính.`
+          },
+          {
+            label: `3. Báo cáo, thảo luận`,
+            accent: `sage-accent`,
+            text: `GV ghi nhận các dự đoán lên bảng (chưa chốt đáp án đúng sai ngay) để tạo tình huống có vấn đề.`
+          },
+          {
+            label: `4. Kết luận, nhận định`,
+            accent: `coral-accent`,
+            text: `Đặt câu hỏi trung tâm dẫn vào bài học: “Làm sao nhận ra vấn đề nào nên ứng dụng AI, và AI làm được những loại việc gì?”`
+          }
+        ],
+        safety: `Chưa sử dụng công cụ AI trực tiếp; không đánh giá đúng/sai gắt gao ở khâu dự đoán; khuyến khích nêu lí do thực tế.`
+      },
+      {
+        id: 1,
+        badge: `BƯỚC 2 · TIẾT 1 · 20 PHÚT`,
+        shortLabel: `HĐ 2.1 · Vấn đề thực tiễn (20')`,
+        tietLabel: `Tiết 1 · Phút 7–27`,
+        title: `Hoạt động 2.1. Hình thành kiến thức: Vấn đề nào nên ứng dụng AI?`,
+        goal: `Đạt 10.C2.1: Phân tích hồ sơ thực tiễn Việt Nam qua 6 câu hỏi thẩm định để xác định dữ liệu, việc AI làm, việc con người và trường hợp không cần AI.`,
+        tags: [`YCCĐ 10.C2.1`, `PL10.3.1 · Phiếu học tập 10.3.1`, `Thời lượng: 20 phút`],
+        phases: [
+          {
+            label: `1. Chuyển giao nhiệm vụ`,
+            accent: ``,
+            text: `Phát Hồ sơ vấn đề thực tiễn (PL10.3.1) và Phiếu học tập 10.3.1 với 6 câu hỏi: Lặp lại? Dữ liệu? Chức năng AI? Lợi ích? Hậu quả nếu sai & ai kiểm tra? Có cách đơn giản hơn?`
+          },
+          {
+            label: `2. Thực hiện nhiệm vụ`,
+            accent: ``,
+            text: `Các nhóm phân tích sâu bài toán Nông nghiệp xâm nhập mặn ĐBSCL, Dịch song ngữ Việt – H’Mông và bài toán đối chứng “Đường ngập vì thiếu cống”.`
+          },
+          {
+            label: `3. Báo cáo, thảo luận`,
+            accent: `sage-accent`,
+            text: `Đại diện nhóm trình bày bảng trả lời 6 câu hỏi; các nhóm khác phản biện về tính cấp thiết, nguồn dữ liệu và vai trò quyết định của con người.`
+          },
+          {
+            label: `4. Kết luận, nhận định`,
+            accent: `amber-accent`,
+            text: `Chốt điều kiện nên dùng AI: có tính lặp lại, có dữ liệu tin cậy, lợi ích rõ ràng và có người kiểm soát. Đường ngập do thiếu cống giải quyết bằng hạ tầng, không cần AI.`
+          }
+        ],
+        safety: `Bài toán cộng đồng dân tộc thiểu số (dịch hướng dẫn dùng thuốc) bắt buộc nêu rõ: cần sự đồng thuận cộng đồng khi thu thập dữ liệu tiếng nói và nhân viên y tế kiểm duyệt từng bản dịch.`
+      },
+      {
+        id: 2,
+        badge: `BƯỚC 2 · TIẾT 1–2 · 20 PHÚT`,
+        shortLabel: `HĐ 2.2 · Bản đồ 5 chức năng (20')`,
+        tietLabel: `Tiết 1 (18') & đầu Tiết 2 (2')`,
+        title: `Hoạt động 2.2. Hình thành kiến thức: Bản đồ ứng dụng theo 5 chức năng`,
+        goal: `Đạt 10.C2.2: Phân loại 12 thẻ ứng dụng vào 5 nhóm chức năng hệ thống AI và kiểm chứng thêm một ứng dụng thực tế ở Việt Nam bằng nguồn chính thống.`,
+        tags: [`YCCĐ 10.C2.2`, `12 thẻ PL10.3.2 · Phiếu 10.3.2`, `Thời lượng: 20 phút`],
+        phases: [
+          {
+            label: `1. Chuyển giao nhiệm vụ`,
+            accent: ``,
+            text: `Giao bộ 12 thẻ ứng dụng (ảnh lá bệnh, camera ngã tư, dự báo độ mặn, điện năng, gợi ý bài tập, tạo ảnh…) và yêu cầu tra cứu thêm 1 ứng dụng Việt Nam có nguồn uy tín.`
+          },
+          {
+            label: `2. Thực hiện nhiệm vụ`,
+            accent: ``,
+            text: `Nhóm xếp thẻ vào Bản đồ 5 chức năng (Nhận dạng, Dự đoán, Gợi ý, Tạo nội dung, Xử lí ngôn ngữ), ghi rõ nơi dùng và nguồn kiểm chứng.`
+          },
+          {
+            label: `3. Báo cáo, thảo luận`,
+            accent: `sage-accent`,
+            text: `Đối chiếu bản đồ giữa các nhóm; thảo luận các ứng dụng kết hợp đa chức năng (ví dụ chatbot tuyển sinh kết hợp xử lí ngôn ngữ và gợi ý).`
+          },
+          {
+            label: `4. Kết luận, nhận định`,
+            accent: `amber-accent`,
+            text: `Chốt cách gọi tên ứng dụng theo việc AI làm (5 chức năng) và quy tắc kiểm chứng nguồn báo chí/chuyên ngành chính thống.`
+          }
+        ],
+        safety: `Không chấp nhận nguồn quảng cáo thương mại thiếu kiểm chứng hoặc bài đăng mạng xã hội không rõ tác giả.`
+      },
+      {
+        id: 3,
+        badge: `BƯỚC 2 · TIẾT 2 · 15 PHÚT`,
+        shortLabel: `HĐ 2.3 · AI hỗ trợ học tập (15')`,
+        tietLabel: `Tiết 2 · Phút 2–17`,
+        title: `Hoạt động 2.3. Hình thành kiến thức: AI hỗ trợ học tập thế nào?`,
+        goal: `Đạt 10.C2.3: Đánh giá 3 cách sử dụng AI trong học tập (Cách A, B, C) theo tiêu chí giữ vững vai trò chủ động và trung thực của người học.`,
+        tags: [`YCCĐ 10.C2.3`, `Phiếu học tập 10.3.3 (Phần A)`, `Thời lượng: 15 phút`],
+        phases: [
+          {
+            label: `1. Chuyển giao nhiệm vụ`,
+            accent: ``,
+            text: `GV đưa bài toán mẫu y = −(x − 2)² + 5 kèm 3 tình huống dùng AI: Cách A (chép trọn lời giải), Cách B (tự làm từng bước, AI gợi ý), Cách C (AI tạo đề luyện tập thêm).`
+          },
+          {
+            label: `2. Thực hiện nhiệm vụ`,
+            accent: ``,
+            text: `HS hoàn thành Phiếu 10.3.3 Phần A: phân tích ưu – nhược điểm từng cách về mặt tư duy, khả năng phát hiện lỗi sai của AI và đạo đức học đường.`
+          },
+          {
+            label: `3. Báo cáo, thảo luận`,
+            accent: `sage-accent`,
+            text: `Tranh luận ngắn vì sao Cách A không nên dùng dù cho kết quả nhanh; đối chiếu đáp án GTLN = 5 tại x = 2 bằng công thức đỉnh parabol.`
+          },
+          {
+            label: `4. Kết luận, nhận định`,
+            accent: `amber-accent`,
+            text: `Chốt: AI hỗ trợ học tập khi giải thích, gợi ý, tạo bài tập, phản hồi lỗi; người học phải giữ phần suy nghĩ, tự làm và tự kiểm chứng.`
+          }
+        ],
+        safety: `Giữ nhật kí mẫu khi công cụ lỗi (PL10.3.3) để rèn thói quen nghi ngờ có cơ sở đối với đầu ra AI tạo sinh.`
+      },
+      {
+        id: 4,
+        badge: `BƯỚC 3 · TIẾT 2 · 18 PHÚT`,
+        shortLabel: `Bước 3 · Luyện tập (18')`,
+        tietLabel: `Tiết 2 · Phút 17–35`,
+        title: `Hoạt động 3. Luyện tập: Kịch bản dùng AI cho một nhiệm vụ học tập`,
+        goal: `Đạt 10.C2.3: Xây dựng kịch bản 6 mục dùng AI cho nhiệm vụ học tập cụ thể, chỉ rõ phần người học tự làm, cách kiểm chứng và khai báo minh bạch.`,
+        tags: [`YCCĐ 10.C2.3`, `Phiếu 10.3.3 (Phần B)`, `Thao tác máy ≤ 5 phút`],
+        phases: [
+          {
+            label: `1. Chuyển giao nhiệm vụ`,
+            accent: `sage-accent`,
+            text: `Mỗi nhóm chọn 1 trong 4 nhiệm vụ: (a) Ôn hàm bậc hai, (b) Luyện nói Tiếng Anh, (c) Thuyết trình sâu bệnh hại lúa, (d) Nghị luận đọc sách; nêu 4 tiêu chí góp ý chéo.`
+          },
+          {
+            label: `2. Thực hiện nhiệm vụ`,
+            accent: ``,
+            text: `Nhóm soạn kịch bản 6 mục (10 phút), thử câu lệnh mẫu trên máy tối đa 5 phút và chỉnh sửa ngay nếu AI làm thay phần việc học sinh. Nhóm khá thêm mục “rủi ro và cách phòng”.`
+          },
+          {
+            label: `3. Báo cáo, thảo luận`,
+            accent: `sage-accent`,
+            text: `Hai nhóm đổi kịch bản, góp ý chéo theo 4 tiêu chí: Hữu ích, Người học chủ động, Kiểm chứng được, Khai báo rõ (5 phút); 1–2 nhóm trình bày bản chỉnh sửa.`
+          },
+          {
+            label: `4. Kết luận, nhận định`,
+            accent: `amber-accent`,
+            text: `GV đánh giá theo Rubric chung (Bảng 8.4 Tài liệu tập huấn THPT): tiêu chí Đáp ứng nhiệm vụ và An toàn, đạo đức, trách nhiệm; thu kịch bản hoàn chỉnh.`
+          }
+        ],
+        safety: `Tuyệt đối KHÔNG nhập bài làm có tên, điểm số của bạn khác vào chatbot; mọi sản phẩm đều phải có dòng khai báo sử dụng AI.`
+      },
+      {
+        id: 5,
+        badge: `BƯỚC 4 · TIẾT 2 · 10 PHÚT`,
+        shortLabel: `Bước 4 · Vận dụng (10')`,
+        tietLabel: `Tiết 2 · Phút 35–45`,
+        title: `Hoạt động 4. Vận dụng: Bản đề xuất ứng dụng AI thực tiễn Việt Nam`,
+        goal: `Tổng hợp 10.C2.1 & 10.C2.2: Đề xuất giải pháp AI cho một vấn đề thực tiễn gần gũi tại địa phương/Việt Nam có trách nhiệm, số liệu và nguồn.`,
+        tags: [`YCCĐ 10.C2.1 & 10.C2.2`, `Bản đề xuất 6 thành phần`, `Trình bày 60 giây`],
+        phases: [
+          {
+            label: `1. Chuyển giao nhiệm vụ`,
+            accent: `coral-accent`,
+            text: `Yêu cầu nhóm hoàn thiện Bản đề xuất 6 mục: Vấn đề, Người được lợi, Chức năng AI, Dữ liệu cần & cách xin phép, Việc con người làm, Rủi ro & cách kiểm soát.`
+          },
+          {
+            label: `2. Thực hiện nhiệm vụ`,
+            accent: ``,
+            text: `Nhóm chọn vấn đề nông nghiệp, học đường hoặc môi trường địa phương; xác định dữ liệu giả lập cần thiết và khâu kiểm duyệt của con người.`
+          },
+          {
+            label: `3. Báo cáo, thảo luận`,
+            accent: `sage-accent`,
+            text: `Trình bày ngắn gọn trong 60 giây có kèm số liệu/nguồn kiểm chứng; lớp phản biện xem đề xuất có thực sự cần AI hay có rủi ro dữ liệu.`
+          },
+          {
+            label: `4. Kết luận, nhận định`,
+            accent: `amber-accent`,
+            text: `Tổng kết toàn bài: Công nghệ AI tại Việt Nam phát huy giá trị khi giải quyết đúng vấn đề thực tiễn, gắn nguồn tin cậy và giữ con người ở vị trí quyết định cuối cùng.`
+          }
+        ],
+        safety: `Không dùng dữ liệu cá nhân thật trong đề xuất; luôn nêu rõ cách xin phép thu thập dữ liệu và trách nhiệm con người khi hệ thống sai.`
+      }
+    ];
+
+    const VN_APPS = [
+      {
+        sector: `nong-nghiep`,
+        sectorLabel: `Nông nghiệp`,
+        funcLabel: `Nhận dạng`,
+        title: `Ứng dụng 2Nông – “Bác sĩ nông học” chẩn đoán bệnh lúa`,
+        place: `Triển khai cho nông dân (Công ty CP Phân bón Dầu khí Cà Mau; thí điểm An Giang)`,
+        data: `Ảnh chụp lá và thân cây lúa từ điện thoại của người nông dân.`,
+        aiWork: `Nhận dạng loài sâu bệnh hại lúa qua ảnh và gợi ý tên bệnh cùng hướng phòng trừ.`,
+        humanRole: `Nông dân quyết định có phun thuốc hay không; khi nghi ngờ hỏi cán bộ bảo vệ thực vật kiểm chứng.`,
+        source: `Nguồn: Báo VietNamNet (31/12/2024)`
+      },
+      {
+        sector: `nong-nghiep`,
+        sectorLabel: `Môi trường & Thủy lợi`,
+        funcLabel: `Dự đoán`,
+        title: `Mô hình AI dự báo dòng chảy & rủi ro xâm nhập mặn ĐBSCL`,
+        place: `Đồng bằng sông Cửu Long (Viện Khoa học Thủy lợi miền Nam)`,
+        data: `Số đo độ mặn, mực nước, lượng mưa thu thập theo giờ tại các trạm quan trắc khí tượng – thủy văn.`,
+        aiWork: `Dự báo diễn biến độ mặn ở cửa sông và dòng chảy trước nhiều ngày (ví dụ 7 ngày tới).`,
+        humanRole: `Cán bộ thủy lợi kiểm tra kết quả dự báo, ban hành thông báo và quyết định lịch đóng mở cống lấy nước ngọt cho hàng nghìn hộ dân.`,
+        source: `Nguồn: Tạp chí Thị trường Tài chính Tiền tệ (17/10/2025)`
+      },
+      {
+        sector: `y-te`,
+        sectorLabel: `Y tế`,
+        funcLabel: `Nhận dạng`,
+        title: `AI hỗ trợ bác sĩ đọc phim X-quang ngực tại Bệnh viện Chợ Rẫy`,
+        place: `Bệnh viện Chợ Rẫy (TP. Hồ Chí Minh)`,
+        data: `Hình ảnh phim chụp X-quang lồng ngực của người bệnh (đã ẩn danh thông tin cá nhân).`,
+        aiWork: `Phát hiện sớm các vùng nghi ngờ tổn thương phổi trên phim chụp để sàng lọc hỗ trợ.`,
+        humanRole: `Bác sĩ chuyên khoa đọc đối chiếu, đánh giá lâm sàng và chịu trách nhiệm chẩn đoán, kê đơn cuối cùng.`,
+        source: `Nguồn: Tạp chí Điện quang và Y học hạt nhân Việt Nam (số 53, 2023)`
+      },
+      {
+        sector: `giao-duc`,
+        sectorLabel: `Giáo dục`,
+        funcLabel: `Xử lí ngôn ngữ & Gợi ý`,
+        title: `Chatbot AI tư vấn tuyển sinh đại học`,
+        place: `Trường ĐH Công nghiệp TP.HCM, Học viện Hàng không Việt Nam…`,
+        data: `Văn bản quy chế tuyển sinh, tổ hợp xét tuyển, lịch nộp hồ sơ và câu hỏi thí sinh.`,
+        aiWork: `Trả lời tự động câu hỏi của thí sinh và phụ huynh 24/7 theo ngữ cảnh văn bản tuyển sinh.`,
+        humanRole: `Nhà trường công khai đây là chatbot AI (Luật Trí tuệ nhân tạo); thí sinh kiểm tra lại các mốc thời gian, điểm chuẩn trên cổng chính thức.`,
+        source: `Nguồn: Báo Tuổi Trẻ (12/7/2025)`
+      },
+      {
+        sector: `giao-thong`,
+        sectorLabel: `Giao thông đô thị`,
+        funcLabel: `Nhận dạng & Dự đoán`,
+        title: `Camera AI đếm phương tiện điều chỉnh chu kỳ đèn tín hiệu`,
+        place: `Các nút giao thông trọng điểm tại đô thị Việt Nam`,
+        data: `Luồng hình ảnh camera giao thông đếm mật độ xe theo từng hướng di chuyển.`,
+        aiWork: `Nhận dạng loại phương tiện, ước lượng lưu lượng và đề xuất thời gian đèn xanh/đỏ tối ưu.`,
+        humanRole: `Trung tâm điều hành giao thông giám sát, can thiệp thủ công khi có tai nạn, xe ưu tiên hoặc sự cố thời tiết.`,
+        source: `Nguồn: Thẻ ứng dụng PL10.3.2 (Bài 3 – Lớp 10)`
+      },
+      {
+        sector: `giao-duc`,
+        sectorLabel: `Cộng đồng dân tộc thiểu số`,
+        funcLabel: `Xử lí ngôn ngữ`,
+        title: `Hỗ trợ dịch song ngữ Việt – H’Mông hướng dẫn dùng thuốc`,
+        place: `Các vùng đồng bào dân tộc thiểu số (Hồ sơ thực tiễn PL10.3.1)`,
+        data: `Văn bản hướng dẫn y tế tiếng Việt và dữ liệu ngôn ngữ H’Mông (cần đồng thuận cộng đồng).`,
+        aiWork: `Tạo bản dịch nháp song ngữ hỗ trợ truyền đạt cách dùng thuốc cơ bản.`,
+        humanRole: `Người thông thạo tiếng H’Mông và nhân viên y tế bắt buộc duyệt từng bản dịch trước khi phát hành, phòng rủi ro dịch sai liều thuốc.`,
+        source: `Nguồn: Hồ sơ thực tiễn PL10.3.1 (Bài 3 – Lớp 10)`
+      }
+    ];
+
+    const EVAL_CRITERIA = [
+      { id: `repeat`, label: `1. Vấn đề có lặp lại nhiều lần không?` },
+      { id: `data`, label: `2. Có nguồn dữ liệu đầy đủ, đáng tin cậy không?` },
+      { id: `ai_func`, label: `3. Xác định rõ chức năng AI đảm nhận?` },
+      { id: `benefit`, label: `4. Lợi ích mang lại cho cộng đồng rõ ràng?` },
+      { id: `human_check`, label: `5. Có con người kiểm tra đầu ra nếu AI sai?` },
+      { id: `simpler`, label: `6. CÓ cách giải quyết đơn giản hơn mà không cần AI?` }
+    ];
+
+    const EVAL_PRESETS = {
+      salinity: {
+        states: { repeat: true, data: true, ai_func: true, benefit: true, human_check: true, simpler: false },
+        note: `Bài toán xâm nhập mặn ĐBSCL lặp lại mỗi mùa khô, có số liệu đo theo giờ tại các trạm quan trắc, giúp hàng nghìn hộ dân chủ động lấy nước ngọt và có cán bộ thủy lợi quyết định đóng mở cống.`
+      },
+      hmong: {
+        states: { repeat: true, data: false, ai_func: true, benefit: true, human_check: true, simpler: false },
+        note: `Dữ liệu tiếng H’Mông còn ít và dịch sai liều thuốc gây nguy hiểm tính mạng. Kết luận: Nên ứng dụng CÓ KIỂM SOÁT CHẶT — AI chỉ làm bản nháp, người thạo tiếng H’Mông và nhân viên y tế duyệt 100%, đồng thời phải xin đồng thuận cộng đồng.`
+      },
+      flood: {
+        states: { repeat: true, data: false, ai_func: false, benefit: false, human_check: true, simpler: true },
+        note: `Đoạn đường ngập nước vì thiếu cống thoát là bài toán hạ tầng kĩ thuật. Giải pháp gốc và hiệu quả nhất là xây dựng, nạo vét cống thoát nước — KHÔNG CẦN AI.`
+      }
+    };
+
+    const LEARNING_TASKS = [
+      {
+        goal: `Tự tìm được đỉnh, trục đối xứng, giá trị lớn nhất/nhỏ nhất của hàm số bậc hai.`,
+        aiFunc: `Gợi ý hướng giải và tạo bài luyện tập phân mức.`,
+        prompt: `“Tạo 5 bài về giá trị lớn nhất của hàm số bậc hai, mức độ tăng dần, chưa kèm đáp án để em tự giải.”`,
+        selfWork: `Học sinh tự giải đầy đủ cả 5 bài vào vở nháp, tự xác định tọa độ đỉnh và chiều bề lõm parabol.`,
+        verify: `Đối chiếu bằng công thức đỉnh x = −b/(2a), tính lại bằng máy tính cầm tay; ghi chú nếu AI ra đề sai.`,
+        declare: `“Dùng chatbot (tên công cụ) để tạo đề luyện tập; em tự giải và tự kiểm tra đáp án.”`
+      },
+      {
+        goal: `Cải thiện phản xạ giao tiếp và vốn từ vựng Tiếng Anh chủ đề bảo vệ môi trường.`,
+        aiFunc: `Xử lí ngôn ngữ (đóng vai người hội thoại) và Gợi ý sửa lỗi diễn đạt.`,
+        prompt: `“Đóng vai bạn học, hỏi em 3 câu ngắn Tiếng Anh về cách giảm rác thải nhựa ở trường học; đợi em trả lời từng câu rồi mới nhận xét lỗi ngữ pháp.”`,
+        selfWork: `Học sinh tự suy nghĩ và nói/viết câu trả lời Tiếng Anh bằng vốn từ của bản thân trước khi nhận phản hồi.`,
+        verify: `Tra lại từ mới và cấu trúc câu trong từ điển uy tín hoặc sách giáo khoa Tiếng Anh 10.`,
+        declare: `“Dùng trợ lí AI luyện hội thoại và nhận xét ngữ pháp; nội dung câu trả lời do em tự viết.”`
+      },
+      {
+        goal: `Lập dàn ý bài thuyết trình Sinh học về sâu bệnh hại lúa và phòng trừ sinh học.`,
+        aiFunc: `Tạo nội dung (gợi ý khung cấu trúc) và Tóm tắt thông tin.`,
+        prompt: `“Gợi ý khung dàn ý 4 phần cho bài thuyết trình Sinh học lớp 10 về sâu bệnh hại lúa tại Việt Nam, không viết sẵn nội dung chi tiết.”`,
+        selfWork: `Học sinh tự tìm số liệu, viết nội dung từng slide, thiết kế hình minh họa và tự tập thuyết trình.`,
+        verify: `Đối chiếu tên khoa học sâu bệnh và biện pháp phòng trừ với SGK Sinh học và tài liệu ngành Nông nghiệp (như nguồn 2Nông/Viện BVTV).`,
+        declare: `“Dùng AI hỗ trợ lên khung dàn ý 4 phần; toàn bộ nội dung chi tiết và số liệu do nhóm tự biên soạn và kiểm chứng.”`
+      },
+      {
+        goal: `Viết đoạn văn nghị luận xã hội (khoảng 200 chữ) về thói quen đọc sách của học sinh.`,
+        aiFunc: `Gợi ý lập luận phản biện và kiểm tra lỗi diễn đạt.`,
+        prompt: `“Em đã viết đoạn văn sau về thói quen đọc sách: [dán đoạn văn tự viết không chứa tên riêng]. Hãy chỉ ra 2 điểm lập luận chưa chặt và gợi ý hướng sửa, không viết lại hộ em.”`,
+        selfWork: `Học sinh tự lập luận điểm, viết đoạn văn hoàn chỉnh bản đầu tiên và tự chỉnh sửa câu chữ theo góp ý.`,
+        verify: `Đọc lại mạch liên kết đoạn văn, kiểm chứng dẫn chứng thực tế đã nêu và đối chiếu tiêu chí bài văn nghị luận Ngữ văn 10.`,
+        declare: `“Em tự viết bài văn nghị luận; dùng AI nhận xét 2 điểm cần cải thiện về lập luận và tự chỉnh sửa.”`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      // 15 Câu Trắc nghiệm 4 lựa chọn (A, B, C, D)
+      {
+        id: 1,
+        type: `mcq`,
+        yccd: `10.C2.1`,
+        stem: `Câu 1. Theo tiến trình Bài 3, điều kiện nào sau đây cho thấy một vấn đề thực tiễn NÊN cân nhắc ứng dụng AI?`,
+        options: [
+          `Vấn đề xảy ra ngẫu nhiên một lần duy nhất và không có dữ liệu ghi chép.`,
+          `Vấn đề có tính lặp lại, có dữ liệu tin cậy, mang lại lợi ích rõ ràng và có con người kiểm soát.`,
+          `Vấn đề có thể giải quyết nhanh gọn bằng một thao tác thủ công đơn giản.`,
+          `Vấn đề liên quan đến dữ liệu mật nhưng chưa có quy trình bảo vệ thông tin.`
+        ],
+        answer: 1,
+        explain: `Theo kết luận HĐ 2.1 (PL10.3.1), một vấn đề nên ứng dụng AI khi có tính lặp lại, có dữ liệu, cần nhận dạng/dự đoán…, đem lại lợi ích rõ ràng và luôn có người kiểm soát, chịu trách nhiệm.`
+      },
+      {
+        id: 2,
+        type: `mcq`,
+        yccd: `10.C2.1`,
+        stem: `Câu 2. Trong bốn câu chuyện ở Hoạt động Mở đầu Bài 3, tình huống nào KHÔNG CẦN giải pháp chính là AI?`,
+        options: [
+          `Dự báo độ mặn tại các cửa sông Đồng bằng sông Cửu Long trước nhiều ngày.`,
+          `Nhận dạng bệnh hại trên lá lúa qua ảnh chụp của nông dân.`,
+          `Đoạn đường thường xuyên ngập nước do chưa có hệ thống cống thoát nước.`,
+          `Hỗ trợ tạo bản nháp dịch song ngữ Việt – H’Mông cho tài liệu hướng dẫn dùng thuốc.`
+        ],
+        answer: 2,
+        explain: `Đường ngập do thiếu cống thoát nước có nguyên nhân là hạ tầng kĩ thuật; giải pháp chính là xây dựng và khơi thông cống thoát nước, không phải ứng dụng AI.`
+      },
+      {
+        id: 3,
+        type: `mcq`,
+        yccd: `10.C2.1`,
+        stem: `Câu 3. Ứng dụng 2Nông tại Việt Nam (theo nguồn báo VietNamNet, 31/12/2024) hỗ trợ nông dân giải quyết vấn đề gì?`,
+        options: [
+          `Tự động điều khiển máy bay phun thuốc trừ sâu không cần người nông dân phê duyệt.`,
+          `Chụp ảnh cây trồng để AI nhận dạng sâu bệnh và gợi ý hướng phòng trừ.`,
+          `Thay thế hoàn toàn cán bộ khuyến nông trong việc cấp giấy chứng nhận VietGAP.`,
+          `Dự báo giá gạo xuất khẩu toàn cầu trong 10 năm tới.`
+        ],
+        answer: 1,
+        explain: `Ứng dụng 2Nông giúp nông dân chụp ảnh lá/cây trồng để nhận diện sâu bệnh; quyết định phun thuốc vẫn thuộc về người nông dân hoặc tham vấn cán bộ bảo vệ thực vật.`
+      },
+      {
+        id: 4,
+        type: `mcq`,
+        yccd: `10.C2.1`,
+        stem: `Câu 4. Khi xây dựng hệ thống AI dự báo xâm nhập mặn ở Đồng bằng sông Cửu Long, ai là người chịu trách nhiệm quyết định lịch đóng mở cống ngăn mặn?`,
+        options: [
+          `Phần mềm AI tự động gửi lệnh đóng mở thẳng tới trạm thủy lợi.`,
+          `Hệ thống cảm biến khí tượng tự quyết định theo ngưỡng cố định.`,
+          `Cán bộ thủy lợi kiểm tra dự báo của AI và ra thông báo, quyết định lịch đóng mở cống.`,
+          `Nhà cung cấp dịch vụ lưu trữ đám mây.`
+        ],
+        answer: 2,
+        explain: `Dự báo sai có thể làm hỏng lúa của hàng nghìn hộ dân; AI chỉ hỗ trợ dự báo, còn cán bộ thủy lợi kiểm tra và quyết định lịch đóng mở cống.`
+      },
+      {
+        id: 5,
+        type: `mcq`,
+        yccd: `10.C2.1`,
+        stem: `Câu 5. Với bài toán ứng dụng AI hỗ trợ dịch hướng dẫn dùng thuốc sang tiếng H’Mông cho cộng đồng dân tộc thiểu số, yêu cầu an toàn bắt buộc là gì?`,
+        options: [
+          `Sử dụng trực tiếp bản dịch thô của AI để phát nhanh cho người dân.`,
+          `Thu thập giọng nói của người dân mà không cần thông báo trước.`,
+          `Cần sự đồng thuận của cộng đồng khi thu thập dữ liệu; người thông thạo tiếng H’Mông và nhân viên y tế kiểm tra từng bản dịch.`,
+          `Chỉ cần kiểm tra ngẫu nhiên 10% số câu dịch vì AI dịch khá trôi chảy.`
+        ],
+        answer: 2,
+        explain: `Dịch sai liều lượng thuốc rất nguy hiểm đến tính mạng. Do dữ liệu tiếng dân tộc ít, bắt buộc có người thạo tiếng H’Mông và nhân viên y tế duyệt từng bản dịch, đồng thời tôn trọng sự đồng thuận cộng đồng.`
+      },
+      {
+        id: 6,
+        type: `mcq`,
+        yccd: `10.C2.2`,
+        stem: `Câu 6. Trong Bản đồ ứng dụng AI (HĐ 2.2), 5 nhóm chức năng cốt lõi của hệ thống AI bao gồm những nhóm nào?`,
+        options: [
+          `Nhận dạng, Dự đoán, Gợi ý, Tạo nội dung, Xử lí ngôn ngữ.`,
+          `Lập trình, Thiết kế đồ họa, Lưu trữ đám mây, Bảo mật mạng, Sao lưu.`,
+          `Thu thập dữ liệu, Nén ảnh, Gửi email, Quét virus, Chấm công.`,
+          `Tính toán số học, Vẽ bảng biểu, Kết nối Bluetooth, Định vị GPS, In ấn.`
+        ],
+        answer: 0,
+        explain: `Theo PL10.3.2 Bài 3, các ứng dụng AI được phân loại theo 5 nhóm chức năng: Nhận dạng, Dự đoán, Gợi ý, Tạo nội dung, Xử lí ngôn ngữ.`
+      },
+      {
+        id: 7,
+        type: `mcq`,
+        yccd: `10.C2.2`,
+        stem: `Câu 7. Hệ thống “Camera đếm phương tiện ở ngã tư để điều chỉnh thời gian đèn giao thông” sử dụng chủ yếu chức năng nào của AI?`,
+        options: [
+          `Tạo nội dung đa phương tiện.`,
+          `Xử lí ngôn ngữ tự nhiên.`,
+          `Nhận dạng (thị giác máy tính nhận diện phương tiện) kết hợp tối ưu/dự đoán lưu lượng.`,
+          `Gợi ý sản phẩm mua sắm trực tuyến.`
+        ],
+        answer: 2,
+        explain: `Camera AI nhận dạng phương tiện qua luồng hình ảnh để đếm mật độ xe, từ đó điều chỉnh chu kỳ đèn tín hiệu phù hợp.`
+      },
+      {
+        id: 8,
+        type: `mcq`,
+        yccd: `10.C2.2`,
+        stem: `Câu 8. Theo hồ sơ Y tế (Tạp chí Điện quang và Y học hạt nhân Việt Nam, số 53, 2023), hệ thống AI tại Bệnh viện Chợ Rẫy được dùng để hỗ trợ công việc nào?`,
+        options: [
+          `Phẫu thuật nội soi tự động thay thế bác sĩ ngoại khoa.`,
+          `Hỗ trợ bác sĩ đọc phim X-quang ngực để sàng lọc dấu hiệu bất thường.`,
+          `Tự động kê đơn thuốc và xuất viện cho bệnh nhân.`,
+          `Quản lý toàn bộ hồ sơ tài chính bệnh viện.`
+        ],
+        answer: 1,
+        explain: `Tại Bệnh viện Chợ Rẫy, AI đóng vai trò công cụ hỗ trợ bác sĩ đọc phim X-quang ngực, giúp sàng lọc nhanh hơn nhưng bác sĩ vẫn quyết định chẩn đoán cuối cùng.`
+      },
+      {
+        id: 9,
+        type: `mcq`,
+        yccd: `10.C2.2`,
+        stem: `Câu 9. Khi học sinh tìm thêm một ứng dụng AI thực tế tại Việt Nam cho Phiếu học tập 10.3.2, tiêu chuẩn kiểm chứng nguồn nào sau đây là ĐÚNG?`,
+        options: [
+          `Lấy bất kỳ bài quảng cáo nào trên mạng xã hội có lượt thích cao.`,
+          `Chỉ cần nghe lời truyền miệng của bạn bè mà không cần ghi nguồn.`,
+          `Ghi rõ chức năng, nơi dùng và trích dẫn từ nguồn báo chí hoặc tạp chí chuyên ngành chính thống kiểm chứng được.`,
+          `Nhờ chatbot tự bịa ra một đường dẫn để điền vào phiếu cho đủ.`
+        ],
+        answer: 2,
+        explain: `YCCĐ 10.C2.2 và PL10.3.9 quy định: ứng dụng tìm thêm đạt yêu cầu khi nêu được chức năng, nơi sử dụng và có nguồn chính thống kiểm chứng được; không nhận nguồn quảng cáo hay mạng xã hội không rõ tác giả.`
+      },
+      {
+        id: 10,
+        type: `mcq`,
+        yccd: `10.C2.2`,
+        stem: `Câu 10. Theo Luật Trí tuệ nhân tạo (134/2025/QH15), khi triển khai Chatbot AI tư vấn tuyển sinh đại học tương tác trực tiếp với thí sinh, nhà cung cấp phải đảm bảo điều gì?`,
+        options: [
+          `Thu thập thêm số tài khoản ngân hàng của thí sinh để xác minh danh tính.`,
+          `Làm cho người dùng nhận biết mình đang tương tác với hệ thống AI (trừ trường hợp luật có quy định khác).`,
+          `Cam kết mọi câu trả lời của chatbot đều có hiệu lực pháp lý thay thế thông báo của Hội đồng tuyển sinh.`,
+          `Giấu kín việc dùng AI để thí sinh cảm thấy thân thiện hơn.`
+        ],
+        answer: 1,
+        explain: `Hệ thống AI tương tác trực tiếp với con người (như Chatbot) phải minh bạch để người dùng biết mình đang giao tiếp với AI, đồng thời thí sinh cần đối chiếu thông tin quan trọng trên cổng chính thức.`
+      },
+      {
+        id: 11,
+        type: `mcq`,
+        yccd: `10.C2.3`,
+        stem: `Câu 11. Trong HĐ 2.3 (tìm giá trị lớn nhất của hàm bậc hai y = −(x − 2)² + 5), vì sao “Cách A” (giao cho AI giải trọn vẹn rồi chép vào vở) bị đánh giá là KHÔNG NÊN DÙNG?`,
+        options: [
+          `Vì AI tạo sinh không thể giải được phương trình bậc hai.`,
+          `Vì mất quá nhiều thời gian gõ câu lệnh.`,
+          `Vì người học không tự tư duy, không phát hiện được nếu AI sai và vi phạm trung thực nếu nộp như bài tự làm.`,
+          `Vì Cách A tốn nhiều điện năng hơn Cách B và Cách C.`
+        ],
+        answer: 2,
+        explain: `Cách A làm thui chột kỹ năng tự giải của học sinh, khiến người học phụ thuộc và không kiểm chứng được sai sót của AI.`
+      },
+      {
+        id: 12,
+        type: `mcq`,
+        yccd: `10.C2.3`,
+        stem: `Câu 12. Trong kịch bản dùng AI luyện tập (Phiếu 10.3.3, Phần B), vì sao câu lệnh mẫu cho môn Toán nên ghi rõ “chưa kèm đáp án”?`,
+        options: [
+          `Để chatbot trả lời nhanh hơn và ngắn gọn hơn.`,
+          `Để học sinh bắt buộc phải tự tư duy, tự giải bài tập vào vở trước khi đối chiếu kết quả.`,
+          `Vì AI không biết cách tính đáp án đúng cho bài toán hàm số.`,
+          `Để giấu đề bài khỏi các bạn cùng lớp.`
+        ],
+        answer: 1,
+        explain: `Nguyên tắc cốt lõi là “Học sinh tư duy trước, AI phản hồi sau”. Yêu cầu chưa kèm đáp án giúp biến AI thành người tạo đề luyện tập mà không làm thay phần giải bài.`
+      },
+      {
+        id: 13,
+        type: `mcq`,
+        yccd: `10.C2.3`,
+        stem: `Câu 13. Phiếu kịch bản dùng AI cho nhiệm vụ học tập (Phiếu 10.3.3, Phần B) gồm đầy đủ 6 mục nào sau đây?`,
+        options: [
+          `Tên nhóm, Điểm số dự kiến, Phần mềm cài đặt, Thời gian nộp, Chữ ký, Hình minh họa.`,
+          `Mục tiêu học tập, Chức năng AI dùng, Câu lệnh mẫu, Phần em tự làm, Cách kiểm chứng, Dòng khai báo sử dụng AI.`,
+          `Tên chatbot, Giá tiền tài khoản, Tốc độ mạng, Số câu hỏi, Thời lượng pin, Đánh giá của AI.`,
+          `Đề bài, Đáp án AI chép nguyên văn, Tên bạn cùng nhóm, Lời cảm ơn.`
+        ],
+        answer: 1,
+        explain: `Cấu trúc 6 mục chuẩn của Phiếu 10.3.3 Phần B: (1) Mục tiêu học tập, (2) Chức năng AI dùng, (3) Câu lệnh mẫu, (4) Phần em tự làm, (5) Cách kiểm chứng, (6) Dòng khai báo sử dụng AI.`
+      },
+      {
+        id: 14,
+        type: `mcq`,
+        yccd: `10.C2.3`,
+        stem: `Câu 14. Khi thực hành thao tác máy (HĐ 3) để nhờ AI góp ý cho bài làm của nhóm, hành động nào vi phạm Điểm kiểm soát an toàn dữ liệu?`,
+        options: [
+          `Xóa họ tên, thay bằng mã số giả định trước khi dán đoạn văn vào chatbot.`,
+          `Dán nguyên bảng điểm và bài làm có ghi rõ họ tên thật của các bạn trong lớp vào chatbot công cộng.`,
+          `Kiểm tra lại kết quả toán học bằng máy tính cầm tay và công thức SGK.`,
+          `Sửa lại câu lệnh nếu thấy AI viết hộ luôn toàn bộ đoạn văn.`
+        ],
+        answer: 1,
+        explain: `Nguyên tắc tối thiểu hóa dữ liệu và điểm kiểm soát HĐ 3 quy định: Không nhập bài làm có tên, điểm số thật của bạn khác hoặc bản thân vào công cụ AI công cộng.`
+      },
+      {
+        id: 15,
+        type: `mcq`,
+        yccd: `10.C2.3`,
+        stem: `Câu 15. Khi AI tạo sinh đưa ra một bài toán hoặc dẫn chứng văn học nghe rất thuyết phục nhưng khác với sách giáo khoa, em cần xử lí thế nào?`,
+        options: [
+          `Tin tưởng AI vì AI được huấn luyện trên dữ liệu lớn hơn sách giáo khoa.`,
+          `Sửa lại nội dung trong vở theo ý của AI.`,
+          `Nhận thức đây có thể là “ảo giác AI”, kiểm chứng lại bằng sách giáo khoa, nguồn chính thống hoặc hỏi giáo viên.`,
+          `Đổi sang một chatbot khác và lấy kết quả nếu thấy hai chatbot trả lời giống nhau.`
+        ],
+        answer: 2,
+        explain: `AI tạo sinh được tối ưu cho sự hợp lý về mặt ngôn ngữ chứ không phải chân lý tuyệt đối nên có thể “ảo giác”. Người học luôn phải kiểm chứng bằng SGK và nguồn tin cậy.`
+      },
+
+      // 5 Câu Đúng / Sai
+      {
+        id: 16,
+        type: `tf`,
+        yccd: `10.C2.1`,
+        stem: `Câu 16 (Đúng / Sai). “Mọi vấn đề thực tiễn trong đời sống hoặc trường học đều nên ưu tiên ứng dụng AI vì AI luôn nhanh và hiệu quả hơn các giải pháp thông thường.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 1,
+        explain: `SAI. Không phải vấn đề nào cũng cần AI. Với các bài toán có cách giải đơn giản hơn, thiếu dữ liệu tin cậy hoặc thuộc về hạ tầng (như xây cống chống ngập), không nên ép buộc dùng AI.`
+      },
+      {
+        id: 17,
+        type: `tf`,
+        yccd: `10.C2.2`,
+        stem: `Câu 17 (Đúng / Sai). “Một ứng dụng AI thực tế có thể kết hợp nhiều nhóm chức năng khác nhau (ví dụ: vừa xử lí ngôn ngữ để hiểu câu hỏi, vừa gợi ý phương án phù hợp).”`,
+        options: [`Đúng`, `Sai`],
+        answer: 0,
+        explain: `ĐÚNG. Theo kết luận Hoạt động 2.2, 5 nhóm chức năng là Nhận dạng, Dự đoán, Gợi ý, Tạo nội dung, Xử lí ngôn ngữ, và một hệ thống thực tế thường phối hợp nhiều chức năng.`
+      },
+      {
+        id: 18,
+        type: `tf`,
+        yccd: `10.C2.3`,
+        stem: `Câu 18 (Đúng / Sai). “Nếu em dùng AI chỉ để tạo khung dàn ý thuyết trình hoặc tạo đề ôn tập, còn nội dung chi tiết em tự làm hết thì không cần ghi dòng khai báo sử dụng AI.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 1,
+        explain: `SAI. Dù chỉ dùng AI để tạo dàn ý hay tạo đề luyện tập, sản phẩm học tập vẫn phải có dòng khai báo trung thực công cụ đã dùng, mục đích dùng và phần em tự làm.`
+      },
+      {
+        id: 19,
+        type: `tf`,
+        yccd: `10.C2.1`,
+        stem: `Câu 19 (Đúng / Sai). “Trong y tế (như hỗ trợ đọc phim X-quang ở Bệnh viện Chợ Rẫy) hay nông nghiệp (như 2Nông), AI đóng vai trò công cụ hỗ trợ sàng lọc, gợi ý; quyết định cuối cùng vẫn thuộc về bác sĩ, nông dân hoặc cán bộ chuyên môn.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 0,
+        explain: `ĐÚNG. Nguyên tắc xuyên suốt của tư duy lấy con người làm trung tâm là AI hỗ trợ con người làm việc hiệu quả hơn, không thay thế trách nhiệm và phán đoán chuyên môn của con người.`
+      },
+      {
+        id: 20,
+        type: `tf`,
+        yccd: `10.C2.3`,
+        stem: `Câu 20 (Đúng / Sai). “Khi luyện nói Tiếng Anh hoặc giải bài tập với AI, mô hình hiệu quả và an toàn là để học sinh tự suy nghĩ, tự làm nháp trước rồi mới nhờ AI phản hồi và tự kiểm chứng lại.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 0,
+        explain: `ĐÚNG. Quy trình “Tư duy trước – AI phản hồi sau – Tự kiểm chứng” giúp bảo vệ năng lực cốt lõi, tránh lệ thuộc và phát hiện kịp thời lỗi sai của công cụ.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (Synced with Gemini Notebook Shim API)
+    // =========================================================================
+    let appState = {
+      activeStep: 0,
+      reviewedSteps: [],
+      evalPreset: `salinity`,
+      evalCriteria: { ...EVAL_PRESETS.salinity.states },
+      activeTaskIdx: 0,
+      vnSectorFilter: `all`,
+      quizFilter: `all`,
+      quizAnswers: {},
+      quizGraded: false
+    };
+
+    async function persistAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback if outside host
+      }
+    }
+
+    // =========================================================================
+    // 3. THREE.JS 3D INTERACTIVE SCENE (Teaching Progression CV 5512)
+    // =========================================================================
+    let threeCtx = {
+      scene: null,
+      camera: null,
+      renderer: null,
+      nodeMeshes: [],
+      particles: [],
+      particleCurves: [],
+      orbitGroup: null,
+      raycaster: null,
+      pointer: null,
+      isDragging: false,
+      dragDistance: 0,
+      lastX: 0,
+      lastY: 0,
+      theta: 0.48,
+      phi: 1.06,
+      radius: 13.5,
+      targetTheta: 0.48,
+      targetPhi: 1.06,
+      targetRadius: 13.5,
+      autoRotate: true,
+      animId: null,
+      initialized: false
+    };
+
+    function getCssToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function init3DScene() {
+      const canvas = document.getElementById(`scene-3d-canvas`);
+      const wrap = document.getElementById(`canvas-wrap`);
+      if (!canvas || !wrap || typeof THREE === `undefined`) return;
+
+      const width = wrap.clientWidth || 600;
+      const height = wrap.clientHeight || 460;
+
+      const bgColor = getCssToken(`--background`, `#0c1214`);
+      const cyanColor = getCssToken(`--data-1`, `#63c7d6`);
+      const sageColor = getCssToken(`--data-2`, `#87d69b`);
+      const amberColor = getCssToken(`--data-3`, `#e8b954`);
+      const coralColor = getCssToken(`--data-4`, `#f08c70`);
+      const outlineColor = getCssToken(`--outline`, `#38515c`);
+      const gridColor = getCssToken(`--outline-variant`, `#213138`);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(bgColor);
+      scene.fog = new THREE.FogExp2(bgColor, 0.025);
+
+      const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: `high-performance` });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+      scene.add(ambientLight);
+      const dirLight1 = new THREE.DirectionalLight(cyanColor, 1.3);
+      dirLight1.position.set(8, 12, 8);
+      scene.add(dirLight1);
+      const dirLight2 = new THREE.DirectionalLight(sageColor, 0.85);
+      dirLight2.position.set(-8, -4, -6);
+      scene.add(dirLight2);
+
+      // Architectural floor grid + Tiết 1 / Tiết 2 circular time track
+      const gridHelper = new THREE.GridHelper(18, 18, outlineColor, gridColor);
+      gridHelper.position.y = -2.3;
+      scene.add(gridHelper);
+
+      const orbitGroup = new THREE.Group();
+      scene.add(orbitGroup);
+
+      // Base 90-minute orbital ring
+      const ringGeo = new THREE.TorusGeometry(4.6, 0.035, 16, 120);
+      const ringMat = new THREE.MeshBasicMaterial({ color: outlineColor, transparent: true, opacity: 0.7 });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI / 2;
+      ringMesh.position.y = -0.35;
+      orbitGroup.add(ringMesh);
+
+      // Tiết 1 vs Tiết 2 divider axis
+      const divGeo = new THREE.BoxGeometry(10.2, 0.03, 0.04);
+      const divMat = new THREE.MeshBasicMaterial({ color: amberColor, transparent: true, opacity: 0.45 });
+      const divMesh = new THREE.Mesh(divGeo, divMat);
+      divMesh.position.y = -2.28;
+      divMesh.rotation.y = Math.PI / 6;
+      orbitGroup.add(divMesh);
+
+      // 6 nodes positioned along an ascending 3D pedagogical spiral
+      const nodeSpecs = [
+        { id: 0, pos: [-4.2, -0.8, 2.2], color: amberColor, shape: `octa`, scale: 0.72 },
+        { id: 1, pos: [-2.1, 0.35, 4.1], color: cyanColor, shape: `box`, scale: 0.85 },
+        { id: 2, pos: [1.3, 1.1, 4.2], color: cyanColor, shape: `box`, scale: 0.85 },
+        { id: 3, pos: [4.2, 1.55, 1.4], color: sageColor, shape: `dodeca`, scale: 0.8 },
+        { id: 4, pos: [3.2, 2.1, -2.9], color: sageColor, shape: `ico`, scale: 0.88 },
+        { id: 5, pos: [-0.8, 2.6, -4.1], color: coralColor, shape: `torusKnot`, scale: 0.65 }
+      ];
+
+      threeCtx.nodeMeshes = [];
+      const points = [];
+
+      nodeSpecs.forEach((spec) => {
+        let geo;
+        if (spec.shape === `octa`) geo = new THREE.OctahedronGeometry(spec.scale, 0);
+        else if (spec.shape === `box`) geo = new THREE.BoxGeometry(spec.scale * 1.35, spec.scale * 1.05, spec.scale * 1.35);
+        else if (spec.shape === `dodeca`) geo = new THREE.DodecahedronGeometry(spec.scale, 0);
+        else if (spec.shape === `ico`) geo = new THREE.IcosahedronGeometry(spec.scale, 0);
+        else geo = new THREE.TorusKnotGeometry(spec.scale * 0.75, 0.22, 64, 10);
+
+        const mat = new THREE.MeshStandardMaterial({
+          color: spec.color,
+          emissive: spec.color,
+          emissiveIntensity: spec.id === appState.activeStep ? 0.55 : 0.16,
+          roughness: 0.28,
+          metalness: 0.35
+        });
+
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+        mesh.userData = { stepId: spec.id, baseColor: spec.color, baseY: spec.pos[1] };
+
+        // Wireframe halo ring around each node
+        const haloGeo = new THREE.TorusGeometry(spec.scale * 1.38, 0.025, 12, 48);
+        const haloMat = new THREE.MeshBasicMaterial({
+          color: spec.color,
+          transparent: true,
+          opacity: spec.id === appState.activeStep ? 0.95 : 0.28
+        });
+        const halo = new THREE.Mesh(haloGeo, haloMat);
+        halo.rotation.x = Math.PI / 2;
+        mesh.add(halo);
+        mesh.userData.halo = halo;
+
+        // Vertical drop pillar to grid
+        const pillarH = spec.pos[1] + 2.3;
+        const pillarGeo = new THREE.CylinderGeometry(0.025, 0.025, pillarH, 8);
+        const pillarMat = new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.25 });
+        const pillar = new THREE.Mesh(pillarGeo, pillarMat);
+        pillar.position.set(spec.pos[0], -2.3 + pillarH / 2, spec.pos[2]);
+        orbitGroup.add(pillar);
+
+        orbitGroup.add(mesh);
+        threeCtx.nodeMeshes.push(mesh);
+        points.push(new THREE.Vector3(spec.pos[0], spec.pos[1], spec.pos[2]));
+      });
+
+      // Smooth connecting spline curve across all 6 stages
+      const curve = new THREE.CatmullRomCurve3(points, false, `catmullrom`, 0.45);
+      const tubeGeo = new THREE.TubeGeometry(curve, 96, 0.055, 12, false);
+      const tubeMat = new THREE.MeshBasicMaterial({
+        color: cyanColor,
+        transparent: true,
+        opacity: 0.48
+      });
+      const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+      orbitGroup.add(tubeMesh);
+
+      // Flowing knowledge particles along the curve
+      threeCtx.particles = [];
+      threeCtx.particleCurves = [];
+      const pGeo = new THREE.SphereGeometry(0.09, 12, 12);
+      for (let i = 0; i < 8; i++) {
+        const pMat = new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? cyanColor : sageColor });
+        const pMesh = new THREE.Mesh(pGeo, pMat);
+        orbitGroup.add(pMesh);
+        threeCtx.particles.push({ mesh: pMesh, t: i / 8 });
+      }
+      threeCtx.particleCurves.push(curve);
+
+      threeCtx.scene = scene;
+      threeCtx.camera = camera;
+      threeCtx.renderer = renderer;
+      threeCtx.orbitGroup = orbitGroup;
+      threeCtx.raycaster = new THREE.Raycaster();
+      threeCtx.pointer = new THREE.Vector2();
+      threeCtx.initialized = true;
+
+      // Pointer & Wheel interaction
+      canvas.addEventListener(`pointerdown`, function (e) {
+        threeCtx.isDragging = true;
+        threeCtx.dragDistance = 0;
+        threeCtx.lastX = e.clientX;
+        threeCtx.lastY = e.clientY;
+        threeCtx.autoRotate = false;
+        updateAutoRotateBtn();
+      });
+
+      window.addEventListener(`pointermove`, function (e) {
+        if (!threeCtx.isDragging) return;
+        const dx = e.clientX - threeCtx.lastX;
+        const dy = e.clientY - threeCtx.lastY;
+        threeCtx.dragDistance += Math.abs(dx) + Math.abs(dy);
+        threeCtx.lastX = e.clientX;
+        threeCtx.lastY = e.clientY;
+        threeCtx.targetTheta -= dx * 0.008;
+        threeCtx.targetPhi = Math.max(0.35, Math.min(1.45, threeCtx.targetPhi - dy * 0.006));
+      });
+
+      window.addEventListener(`pointerup`, function (e) {
+        if (!threeCtx.isDragging) return;
+        threeCtx.isDragging = false;
+        // Treat click without drag as raycast pick
+        if (threeCtx.dragDistance < 7) {
+          pick3DNode(e.clientX, e.clientY);
+        }
+      });
+
+      canvas.addEventListener(`wheel`, function (e) {
+        e.preventDefault();
+        threeCtx.targetRadius = Math.max(7.5, Math.min(20, threeCtx.targetRadius + e.deltaY * 0.01));
+      }, { passive: false });
+
+      window.addEventListener(`resize`, handleResize3D);
+
+      if (threeCtx.animId) cancelAnimationFrame(threeCtx.animId);
+      animate3D();
+      update3DHighlights();
+    }
+
+    function pick3DNode(clientX, clientY) {
+      const canvas = document.getElementById(`scene-3d-canvas`);
+      if (!canvas || !threeCtx.raycaster || !threeCtx.camera) return;
+      const rect = canvas.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return;
+
+      threeCtx.pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      threeCtx.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      threeCtx.raycaster.setFromCamera(threeCtx.pointer, threeCtx.camera);
+
+      const hits = threeCtx.raycaster.intersectObjects(threeCtx.nodeMeshes, false);
+      if (hits.length > 0 && hits[0].object && hits[0].object.userData) {
+        const hitStep = hits[0].object.userData.stepId;
+        if (typeof hitStep === `number`) {
+          selectStep(hitStep);
+        }
+      }
+    }
+
+    function handleResize3D() {
+      const wrap = document.getElementById(`canvas-wrap`);
+      if (!wrap || !threeCtx.renderer || !threeCtx.camera) return;
+      const w = wrap.clientWidth || 600;
+      const h = wrap.clientHeight || 460;
+      threeCtx.camera.aspect = w / h;
+      threeCtx.camera.updateProjectionMatrix();
+      threeCtx.renderer.setSize(w, h);
+    }
+
+    function animate3D() {
+      threeCtx.animId = requestAnimationFrame(animate3D);
+      const t = performance.now() * 0.001;
+
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (threeCtx.autoRotate && !prefersReduced) {
+        threeCtx.targetTheta += 0.0025;
+      }
+
+      threeCtx.theta += (threeCtx.targetTheta - threeCtx.theta) * 0.08;
+      threeCtx.phi += (threeCtx.targetPhi - threeCtx.phi) * 0.08;
+      threeCtx.radius += (threeCtx.targetRadius - threeCtx.radius) * 0.08;
+
+      if (threeCtx.camera) {
+        threeCtx.camera.position.x = threeCtx.radius * Math.sin(threeCtx.phi) * Math.cos(threeCtx.theta);
+        threeCtx.camera.position.y = threeCtx.radius * Math.cos(threeCtx.phi) + 0.8;
+        threeCtx.camera.position.z = threeCtx.radius * Math.sin(threeCtx.phi) * Math.sin(threeCtx.theta);
+        threeCtx.camera.lookAt(0, 0.7, 0);
+      }
+
+      // Gentle float & spin on nodes
+      threeCtx.nodeMeshes.forEach((mesh, idx) => {
+        const isActive = idx === appState.activeStep;
+        if (!prefersReduced) {
+          mesh.rotation.y += isActive ? 0.018 : 0.006;
+          mesh.position.y = mesh.userData.baseY + Math.sin(t * 1.6 + idx) * (isActive ? 0.14 : 0.05);
+        }
+        const targetScale = isActive ? 1.24 : 1.0;
+        mesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
+      });
+
+      // Flowing particles
+      if (threeCtx.particleCurves.length > 0 && !prefersReduced) {
+        const curve = threeCtx.particleCurves[0];
+        threeCtx.particles.forEach((p) => {
+          p.t = (p.t + 0.0018) % 1;
+          const pt = curve.getPointAt(p.t);
+          p.mesh.position.copy(pt);
+        });
+      }
+
+      if (threeCtx.renderer && threeCtx.scene && threeCtx.camera) {
+        threeCtx.renderer.render(threeCtx.scene, threeCtx.camera);
+      }
+    }
+
+    function update3DHighlights() {
+      threeCtx.nodeMeshes.forEach((mesh, idx) => {
+        const active = idx === appState.activeStep;
+        if (mesh.material) {
+          mesh.material.emissiveIntensity = active ? 0.65 : 0.16;
+        }
+        if (mesh.userData && mesh.userData.halo && mesh.userData.halo.material) {
+          mesh.userData.halo.material.opacity = active ? 0.95 : 0.25;
+        }
+      });
+    }
+
+    function zoomCamera(delta) {
+      threeCtx.targetRadius = Math.max(7.5, Math.min(20, threeCtx.targetRadius + delta));
+    }
+
+    function toggleAutoRotate() {
+      threeCtx.autoRotate = !threeCtx.autoRotate;
+      updateAutoRotateBtn();
+    }
+
+    function updateAutoRotateBtn() {
+      const btn = document.getElementById(`auto-rotate-btn`);
+      if (!btn) return;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = threeCtx.autoRotate ? `Tự xoay: Bật` : `Tự xoay: Tắt`;
+    }
+
+    function resetCameraView() {
+      threeCtx.targetTheta = 0.48;
+      threeCtx.targetPhi = 1.06;
+      threeCtx.targetRadius = 13.5;
+      threeCtx.autoRotate = true;
+      updateAutoRotateBtn();
+    }
+
+    // =========================================================================
+    // 4. STEP INSPECTOR & SECTION INTERACTIONS
+    // =========================================================================
+    function selectStep(stepIndex) {
+      if (stepIndex < 0 || stepIndex >= STEPS_5512.length) return;
+      appState.activeStep = stepIndex;
+
+      // Update buttons & timeline bar
+      for (let i = 0; i < STEPS_5512.length; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (btn) btn.classList.toggle(`active`, i === stepIndex);
+      }
+      document.querySelectorAll(`.time-seg`).forEach((seg) => {
+        seg.classList.toggle(`active`, Number(seg.dataset.step) === stepIndex);
+      });
+
+      const step = STEPS_5512[stepIndex];
+      const hudLabel = document.getElementById(`hud-active-label`);
+      const hudTiet = document.getElementById(`hud-tiet-label`);
+      if (hudLabel) hudLabel.textContent = `Đang chọn: ${step.shortLabel}`;
+      if (hudTiet) hudTiet.textContent = step.tietLabel;
+
+      const insBadge = document.getElementById(`ins-badge`);
+      const insTitle = document.getElementById(`ins-title`);
+      const insGoal = document.getElementById(`ins-goal`);
+      const insTags = document.getElementById(`ins-tags`);
+      const insPhases = document.getElementById(`ins-phases`);
+      const insSafety = document.getElementById(`ins-safety`);
+
+      if (insBadge) insBadge.textContent = step.badge;
+      if (insTitle) insTitle.textContent = step.title;
+      if (insGoal) insGoal.textContent = step.goal;
+      if (insSafety) insSafety.textContent = step.safety;
+
+      if (insTags) {
+        insTags.innerHTML = step.tags
+          .map((tg, idx) => `<span class="code-badge ${idx === 1 ? `sage` : idx === 2 ? `amber` : ``}">${tg}</span>`)
+          .join(``);
+      }
+
+      if (insPhases) {
+        insPhases.innerHTML = step.phases
+          .map((ph) => `
+            <div class="cv-phase-item ${ph.accent}">
+              <span class="cv-phase-title">${ph.label}</span>
+              <p style="font-size: 0.92rem;">${ph.text}</p>
+            </div>
+          `)
+          .join(``);
+      }
+
+      // Gently turn 3D camera toward the selected node angle
+      const targetAngles = [2.6, 1.9, 1.15, 0.35, -0.65, -1.65];
+      threeCtx.autoRotate = false;
+      updateAutoRotateBtn();
+      threeCtx.targetTheta = targetAngles[stepIndex];
+
+      update3DHighlights();
+      updateReviewedUI();
+      persistAppState();
+    }
+
+    function toggleReviewedStep() {
+      const id = appState.activeStep;
+      const idx = appState.reviewedSteps.indexOf(id);
+      if (idx === -1) appState.reviewedSteps.push(id);
+      else appState.reviewedSteps.splice(idx, 1);
+      updateReviewedUI();
+      persistAppState();
+    }
+
+    function updateReviewedUI() {
+      const btn = document.getElementById(`ins-review-btn`);
+      const counter = document.getElementById(`reviewed-counter`);
+      const isReviewed = appState.reviewedSteps.indexOf(appState.activeStep) !== -1;
+      if (btn) {
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = isReviewed ? `Đã rà soát` : `Đánh dấu đã xem`;
+        btn.classList.toggle(`btn-primary`, isReviewed);
+      }
+      if (counter) {
+        counter.textContent = `Đã rà soát: ${appState.reviewedSteps.length}/6 hoạt động`;
+      }
+    }
+
+    // Section 2.1: Vietnam AI Apps Filter
+    function filterVnApps(sector) {
+      appState.vnSectorFilter = sector;
+      document.querySelectorAll(`[data-sector]`).forEach((btn) => {
+        btn.classList.toggle(`active`, btn.dataset.sector === sector);
+      });
+      renderVnApps();
+      persistAppState();
+    }
+
+    function renderVnApps() {
+      const grid = document.getElementById(`vn-apps-grid`);
+      if (!grid) return;
+      const list = appState.vnSectorFilter === `all`
+        ? VN_APPS
+        : VN_APPS.filter((item) => item.sector === appState.vnSectorFilter);
+
+      grid.innerHTML = list.map((item) => `
+        <article class="vn-card">
+          <div class="vn-card-head">
+            <span class="code-badge">${item.sectorLabel}</span>
+            <span class="code-badge sage">${item.funcLabel}</span>
+          </div>
+          <h4>${item.title}</h4>
+          <p class="muted" style="font-size: 0.9rem;">${item.place}</p>
+          <div class="vn-meta-list">
+            <div><strong>Dữ liệu vào:</strong> ${item.data}</div>
+            <div><strong>Việc AI làm:</strong> ${item.aiWork}</div>
+            <div><strong>Con người kiểm soát:</strong> ${item.humanRole}</div>
+          </div>
+          <div class="vn-source-note">${item.source}</div>
+        </article>
+      `).join(``);
+    }
+
+    // Section 2.2: 6-Criteria AI Evaluator
+    function loadEvalPreset(presetKey) {
+      const preset = EVAL_PRESETS[presetKey];
+      if (!preset) return;
+      appState.evalPreset = presetKey;
+      appState.evalCriteria = { ...preset.states };
+      [`salinity`, `hmong`, `flood`].forEach((k) => {
+        const b = document.getElementById(`preset-${k}`);
+        if (b) b.classList.toggle(`active`, k === presetKey);
+      });
+      renderEvaluator();
+      persistAppState();
+    }
+
+    function toggleEvalCriterion(cid) {
+      appState.evalCriteria[cid] = !appState.evalCriteria[cid];
+      appState.evalPreset = `custom`;
+      [`salinity`, `hmong`, `flood`].forEach((k) => {
+        const b = document.getElementById(`preset-${k}`);
+        if (b) b.classList.remove(`active`);
+      });
+      renderEvaluator();
+      persistAppState();
+    }
+
+    function renderEvaluator() {
+      const listEl = document.getElementById(`eval-criteria-list`);
+      const verdictEl = document.getElementById(`eval-verdict-box`);
+      if (!listEl || !verdictEl) return;
+
+      listEl.innerHTML = EVAL_CRITERIA.map((c) => {
+        const isYes = Boolean(appState.evalCriteria[c.id]);
+        return `
+          <button type="button" class="criteria-toggle" onclick="toggleEvalCriterion('${c.id}')">
+            <span style="font-size: 0.92rem;">${c.label}</span>
+            <span class="criteria-state ${isYes ? `yes` : `no`}">${isYes ? `Có` : `Không`}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const st = appState.evalCriteria;
+      let badgeText = `KẾT LUẬN: NÊN ỨNG DỤNG AI`;
+      let badgeCls = `sage`;
+      let detailText = `Bài toán đáp ứng đầy đủ điều kiện lặp lại, dữ liệu, lợi ích và có người kiểm soát đầu ra.`;
+
+      if (st.simpler) {
+        badgeText = `KẾT LUẬN: KHÔNG CẦN DÙNG AI`;
+        badgeCls = `coral`;
+        detailText = `Đã có giải pháp gốc đơn giản hơn (như hạ tầng kĩ thuật hoặc xử lí thủ công). Không nên ép buộc dùng AI.`;
+      } else if (!st.human_check) {
+        badgeText = `KẾT LUẬN: KHÔNG NÊN TRIỂN KHAI`;
+        badgeCls = `coral`;
+        detailText = `Thiếu khâu con người kiểm tra và chịu trách nhiệm khi AI sai, tiềm ẩn rủi ro lớn cho người dùng.`;
+      } else if (!st.data || !st.repeat || !st.ai_func) {
+        badgeText = `KẾT LUẬN: CHƯA NÊN / CẦN KIỂM SOÁT CHẶT`;
+        badgeCls = `amber`;
+        detailText = `Dữ liệu còn hạn chế hoặc chưa rõ tính lặp lại/chức năng AI. Nếu thử nghiệm phải giới hạn phạm vi và kiểm duyệt 100% đầu ra.`;
+      }
+
+      const presetNote = EVAL_PRESETS[appState.evalPreset] ? EVAL_PRESETS[appState.evalPreset].note : ``;
+      verdictEl.innerHTML = `
+        <span class="code-badge ${badgeCls}">${badgeText}</span>
+        <p style="margin-top: var(--space-sm); font-size: 0.94rem;">${detailText}</p>
+        ${presetNote ? `<p class="muted" style="margin-top: var(--space-xs); font-size: 0.88rem;">${presetNote}</p>` : ``}
+      `;
+    }
+
+    // Section 2.3: Learning Task Scenario Table
+    function selectLearningTask(idx) {
+      if (idx < 0 || idx >= LEARNING_TASKS.length) return;
+      appState.activeTaskIdx = idx;
+      for (let i = 0; i < LEARNING_TASKS.length; i++) {
+        const b = document.getElementById(`task-btn-${i}`);
+        if (b) b.classList.toggle(`active`, i === idx);
+      }
+      renderLearningTask();
+      persistAppState();
+    }
+
+    function renderLearningTask() {
+      const tbody = document.getElementById(`task-scenario-body`);
+      if (!tbody) return;
+      const t = LEARNING_TASKS[appState.activeTaskIdx];
+      const rows = [
+        [`1. Mục tiêu học tập`, t.goal],
+        [`2. Chức năng AI dùng`, t.aiFunc],
+        [`3. Câu lệnh mẫu`, t.prompt],
+        [`4. Phần em tự làm`, t.selfWork],
+        [`5. Cách kiểm chứng`, t.verify],
+        [`6. Dòng khai báo sử dụng AI`, t.declare]
+      ];
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${r[0]}</strong></td>
+          <td>${r[1]}</td>
+        </tr>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // 5. 20-QUESTION INTERACTIVE QUIZ ENGINE
+    // =========================================================================
+    function setQuizFilter(mode) {
+      appState.quizFilter = mode;
+      [`all`, `mcq`, `tf`].forEach((m) => {
+        const b = document.getElementById(`qfilter-${m}`);
+        if (b) b.classList.toggle(`active`, m === mode);
+      });
+      renderQuiz();
+      persistAppState();
+    }
+
+    function selectQuizOption(qid, optIndex) {
+      if (appState.quizGraded) return;
+      appState.quizAnswers[qid] = optIndex;
+      renderQuiz();
+      updateQuizSummary();
+      persistAppState();
+    }
+
+    function gradeQuiz() {
+      appState.quizGraded = true;
+      renderQuiz();
+      updateQuizSummary();
+      persistAppState();
+
+      const banner = document.getElementById(`quiz-feedback-banner`);
+      if (banner) {
+        const stats = computeQuizStats();
+        banner.style.display = `block`;
+        banner.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <div>
+              <strong>Đã hoàn tất chấm điểm tự động:</strong> Đạt <strong>${stats.totalCorrect}/20 câu</strong> (${stats.score10}/10 điểm).
+              YCCĐ 10.C2.1: ${stats.byYccd[`10.C2.1`]}/7 · YCCĐ 10.C2.2: ${stats.byYccd[`10.C2.2`]}/6 · YCCĐ 10.C2.3: ${stats.byYccd[`10.C2.3`]}/7.
+            </div>
+            <span class="code-badge ${stats.totalCorrect >= 16 ? `sage` : stats.totalCorrect >= 10 ? `amber` : `coral`}">
+              ${stats.totalCorrect >= 16 ? `Mức Tốt` : stats.totalCorrect >= 10 ? `Mức Đạt / Khá` : `Cần ôn tập thêm`}
+            </span>
+          </div>
+        `;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `Nhấn lần nữa để làm lại`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `Làm lại bài`;
+      }
+      appState.quizAnswers = {};
+      appState.quizGraded = false;
+      const banner = document.getElementById(`quiz-feedback-banner`);
+      if (banner) banner.style.display = `none`;
+      renderQuiz();
+      updateQuizSummary();
+      persistAppState();
+    }
+
+    function computeQuizStats() {
+      let answeredCount = 0;
+      let mcqCorrect = 0;
+      let tfCorrect = 0;
+      const byYccd = { '10.C2.1': 0, '10.C2.2': 0, '10.C2.3': 0 };
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const userAns = appState.quizAnswers[q.id];
+        if (typeof userAns === `number`) {
+          answeredCount++;
+          if (userAns === q.answer) {
+            if (q.type === `mcq`) mcqCorrect++;
+            else tfCorrect++;
+            if (byYccd[q.yccd] !== undefined) byYccd[q.yccd]++;
+          }
+        }
+      });
+
+      const totalCorrect = mcqCorrect + tfCorrect;
+      const score10 = ((totalCorrect / QUIZ_QUESTIONS.length) * 10).toFixed(1);
+      return { answeredCount, mcqCorrect, tfCorrect, totalCorrect, score10, byYccd };
+    }
+
+    function updateQuizSummary() {
+      const stats = computeQuizStats();
+      const ansVal = document.getElementById(`quiz-answered-val`);
+      const ansSub = document.getElementById(`quiz-answered-sub`);
+      const scoreVal = document.getElementById(`quiz-score-val`);
+      const scoreSub = document.getElementById(`quiz-score-sub`);
+      const mcqVal = document.getElementById(`quiz-mcq-val`);
+      const tfVal = document.getElementById(`quiz-tf-val`);
+
+      if (ansVal) ansVal.textContent = `${stats.answeredCount} / 20`;
+      if (ansSub) {
+        ansSub.textContent = stats.answeredCount === 20
+          ? `Đã chọn đủ 20 câu hỏi`
+          : `Còn ${20 - stats.answeredCount} câu chưa chọn`;
+      }
+
+      if (appState.quizGraded) {
+        if (scoreVal) scoreVal.textContent = `${stats.score10} / 10`;
+        if (scoreSub) scoreSub.textContent = `Đúng ${stats.totalCorrect}/20 câu`;
+        if (mcqVal) mcqVal.textContent = `${stats.mcqCorrect} / 15`;
+        if (tfVal) tfVal.textContent = `${stats.tfCorrect} / 5`;
+      } else {
+        if (scoreVal) scoreVal.textContent = `— / 10`;
+        if (scoreSub) scoreSub.textContent = `Nhấn Chấm điểm để xem kết quả`;
+        if (mcqVal) mcqVal.textContent = `— / 15`;
+        if (tfVal) tfVal.textContent = `— / 5`;
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const filtered = appState.quizFilter === `all`
+        ? QUIZ_QUESTIONS
+        : QUIZ_QUESTIONS.filter((q) => q.type === appState.quizFilter);
+
+      const letters = [`A`, `B`, `C`, `D`];
+
+      container.innerHTML = filtered.map((q) => {
+        const userAns = appState.quizAnswers[q.id];
+        const isGraded = appState.quizGraded;
+        const isCorrect = isGraded && userAns === q.answer;
+        const isWrong = isGraded && userAns !== q.answer;
+
+        let cardCls = `q-card`;
+        if (isCorrect) cardCls += ` graded-correct`;
+        else if (isWrong) cardCls += ` graded-wrong`;
+
+        const typeBadge = q.type === `mcq` ? `TRẮC NGHIỆM 4 CHỌN` : `ĐÚNG / SAI`;
+        const statusBadge = isGraded
+          ? (isCorrect ? `<span class="code-badge sage">Chính xác</span>` : `<span class="code-badge coral">Chưa đúng</span>`)
+          : ``;
+
+        const optsHtml = q.options.map((optText, idx) => {
+          let optCls = `opt-btn`;
+          if (isGraded) {
+            if (idx === q.answer) optCls += ` correct-reveal`;
+            else if (idx === userAns && userAns !== q.answer) optCls += ` wrong-reveal`;
+          } else if (idx === userAns) {
+            optCls += ` selected`;
+          }
+
+          const keyLabel = q.type === `mcq` ? `${letters[idx]}.` : ``;
+          return `
+            <button type="button" class="${optCls}" ${isGraded ? `disabled` : ``} onclick="selectQuizOption(${q.id}, ${idx})">
+              ${keyLabel ? `<span class="opt-key">${keyLabel}</span>` : ``}
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <article class="${cardCls}" id="question-${q.id}">
+            <div class="q-head">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+                <span class="code-badge">${typeBadge}</span>
+                <span class="code-badge amber">YCCĐ ${q.yccd}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="q-stem">${q.stem}</p>
+            <div class="options-grid ${q.type === `tf` ? `tf-grid` : ``}">
+              ${optsHtml}
+            </div>
+            <div class="q-explain ${isGraded ? `visible` : ``} ${isWrong ? `wrong-border` : ``}">
+              <strong>Giải thích chi tiết:</strong> ${q.explain}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    async function initArtifact() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeStep: typeof saved.activeStep === `number` ? saved.activeStep : 0,
+              reviewedSteps: Array.isArray(saved.reviewedSteps) ? saved.reviewedSteps : [],
+              evalPreset: saved.evalPreset || `salinity`,
+              evalCriteria: saved.evalCriteria || { ...EVAL_PRESETS.salinity.states },
+              activeTaskIdx: typeof saved.activeTaskIdx === `number` ? saved.activeTaskIdx : 0,
+              vnSectorFilter: saved.vnSectorFilter || `all`,
+              quizFilter: saved.quizFilter || `all`,
+              quizAnswers: saved.quizAnswers || {},
+              quizGraded: Boolean(saved.quizGraded)
+            };
+          }
+        }
+      } catch (err) {
+        // Ignore host storage read errors
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      init3DScene();
+      selectStep(appState.activeStep);
+      filterVnApps(appState.vnSectorFilter);
+      renderEvaluator();
+      selectLearningTask(appState.activeTaskIdx);
+      setQuizFilter(appState.quizFilter);
+      updateQuizSummary();
+      if (appState.quizGraded) {
+        gradeQuiz();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initArtifact);
+  </script>
+</body>
+</html>
